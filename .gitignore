@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+
+# Android
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+.idea/
+*.iml

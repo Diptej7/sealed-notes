@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Sealed Notes</title>
+<style>
+  :root { --paper:#fcf7f0; --card:#fff; --ink:#29211f; --soft:#6b5f59; --who:#9a511c; --go:#28724f; --line:#dccfc1; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.5 system-ui, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:27px; line-height:1.25; margin:0 0 8px; }
+  p { margin:0 0 20px; color:var(--soft); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 16px; }
+  label { display:block; font-weight:600; color:var(--who); }
+  .hint { display:block; margin:2px 0 10px; color:var(--soft); font-size:15px; }
+  textarea, input { width:100%; font:inherit; color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+  textarea { min-height:84px; resize:vertical; }
+  :focus-visible { outline:3px solid var(--go); outline-offset:2px; }
+  .count { font-size:14px; color:var(--soft); text-align:right; margin-top:4px; }
+  .nudge { font-size:15px; margin:8px 0 0; padding:9px 12px; background:#fdf0dc; border-radius:9px; color:var(--ink); }
+  button { width:100%; font:inherit; font-weight:600; color:#fff; background:var(--go); border:0; border-radius:14px; padding:15px; cursor:pointer; }
+  button.plain { background:transparent; color:var(--go); border:1px solid var(--go); margin-top:12px; }
+  .error { color:#a02b1d; font-weight:600; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section id="write" hidden>
+    <h1 id="title"></h1>
+    <p>Write up to three short notes. Each one stays hidden until its moment comes.</p>
+    <form id="form" novalidate>
+      <div class="card"><label for="ordinary">For an ordinary day</label>
+        <span class="hint">Something about them that makes you smile</span>
+        <textarea id="ordinary"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
+      <div class="card"><label for="bad">For a bad day</label>
+        <span class="hint">A time you saw them get through something hard</span>
+        <textarea id="bad"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
+      <div class="card"><label for="morning">For the morning of the exam</label>
+        <span class="hint">What you'd say to them at the door</span>
+        <textarea id="morning"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
+      <div class="card"><label for="from">Your name, as they know you</label>
+        <span class="hint">Papa, Riya, Coach</span>
+        <input id="from" maxlength="30" autocomplete="off"></div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button type="submit">Seal and send back</button>
+    </form>
+  </section>
+
+  <section id="done" hidden>
+    <h1>Sealed</h1>
+    <p id="doneText"></p>
+    <button id="share">Send it back</button>
+    <button id="copy" class="plain">Copy the link</button>
+    <p id="copied" role="status"></p>
+  </section>
+
+  <section id="open" hidden>
+    <h1 id="openTitle"></h1>
+    <p>This opens in the Sealed Notes app on Android, where it stays hidden until its day.</p>
+    <p>The app is not published yet.</p>
+  </section>
+
+  <section id="none" hidden>
+    <h1>Sealed Notes</h1>
+    <p id="noneText">Short notes from your people, opened one by one until your exam. Ask the person taking the exam to send you their link.</p>
+  </section>
+</main>
+<script type="module">
+import { readLink, makeNotes, newId, daysUntil, MAX_NOTE, KINDS } from "./notelink.js";
+import { addsPressure } from "./gentle.js";
+
+const $ = (id) => document.getElementById(id);
+const show = (id) => ["write", "done", "open", "none"].forEach((s) => { $(s).hidden = s !== id; });
+const base = location.href.split("#")[0];
+const noteId = newId();
+let made = "";
+
+function start() {
+  const link = readLink(location.href);
+  if (!link) {
+    if (location.hash) $("noneText").textContent = "This link looks cut off. Ask for it to be sent again.";
+    return show("none");
+  }
+  if (link.type === "notes") {
+    $("openTitle").textContent = `A sealed note for ${link.to || "you"} from ${link.from}`;
+    return show("open");
+  }
+  const left = daysUntil(link.date);
+  const when = left > 1 ? `in ${left} days` : left === 1 ? "tomorrow" : left === 0 ? "today" : null;
+  $("title").textContent = when ? `${link.to}'s exam is ${when}` : `A few words for ${link.to}`;
+  $("doneText").textContent = `Now send it to ${link.to}. They won't see your words until the right day.`;
+  show("write");
+
+  for (const kind of KINDS) {
+    const box = $(kind);
+    const [counter, nudge] = box.parentElement.querySelectorAll(".count, .nudge");
+    const update = () => {
+      const left = MAX_NOTE - Array.from(box.value.trim()).length;
+      counter.textContent = left >= 0 ? `${left} left` : `${-left} too many`;
+      nudge.hidden = !addsPressure(box.value);
+      nudge.textContent = "This might feel like pressure on the day. Could it be about them, not the result?";
+    };
+    box.addEventListener("input", update);
+    update();
+  }
+
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const notes = Object.fromEntries(KINDS.map((k) => [k, $(k).value]));
+    const long = KINDS.find((k) => Array.from(notes[k].trim()).length > MAX_NOTE);
+    const problem = !KINDS.some((k) => notes[k].trim()) ? ["Write at least one note first.", "ordinary"]
+      : long ? [`Keep each note to ${MAX_NOTE} characters.`, long]
+      : !$("from").value.trim() ? ["Add your name so they know who it's from.", "from"] : null;
+    $("error").hidden = !problem;
+    if (problem) { $("error").textContent = problem[0]; return $(problem[1]).focus(); }
+    made = makeNotes(base, { id: noteId, to: link.to, from: $("from").value, notes });
+    show("done");
+    $("share").focus();
+  });
+
+  const message = () => `I've sealed some notes for you. Tap to add them, no peeking: ${made}`;
+  $("share").addEventListener("click", async () => {
+    if (!navigator.share) { location.href = `https://wa.me/?text=${encodeURIComponent(message())}`; return; }
+    try { await navigator.share({ text: message() }); } catch { /* closed the share sheet */ }
+  });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(message()); $("copied").textContent = "Copied. Paste it in your chat."; }
+    catch { $("copied").textContent = "Couldn't copy here. Use the button above."; }
+  });
+}
+start();
+window.addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
