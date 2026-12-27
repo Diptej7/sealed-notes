@@ -20,7 +20,7 @@ class NoteRulesTest {
             assertEquals(name, want.getInt("left"), got.left)
             assertEquals(name, if (want.isNull("note")) null else want.getString("note"), got.note?.key)
             assertEquals(name, want.getInt("more"), got.more)
-            assertEquals(name, want.getJSONArray("waiting").toList(), got.waiting)
+            assertEquals(name, want.getJSONArray("waiting").let { w -> List(w.length()) { w.getString(it) } }, got.waiting)
             assertEquals(name, want.getBoolean("again"), got.again)
             assertEquals(name, want.getBoolean("choose"), got.choose)
         }
