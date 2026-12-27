@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { makeInvite, makeNotes, readLink, newId, daysUntil, isDate, clean } from "../web/notelink.js";
-import { addsPressure } from "../web/gentle.js";
+import { makeInvite, makeNotes, readLink, newId, daysUntil, isDate, clean } from "../../web/notelink.js";
+import { addsPressure } from "../../web/gentle.js";
 
 const BASE = "https://example.test/";
 const id = "0123456789abcdef";
@@ -62,5 +62,17 @@ test("dates, ids and cleaning", () => {
 
 test("pressure wording is spotted, kind wording is not", () => {
   for (const t of ["Don't let us down", "Get a good rank", "Make us proud", "You must crack it"]) assert.ok(addsPressure(t), t);
-  for (const t of ["I'm proud of you", "Dinner is at eight", "You never let a hard thing stop you"]) assert.ok(!addsPressure(t), t);
+  for (const t of ["Don’t let us down", "Papa ka naam roshan karna", "नाम रोशन करना", "अच्छी रैंक लाना", "आमचं नाव मोठं कर", "papa ka sapna poora karna", "لا تخذلنا"]) assert.ok(addsPressure(t), t);
+  for (const t of ["तुमने हार नहीं मानी", "घरी आलास की पुरणपोळी करते", "I'm proud of you", "Dinner is at eight", "You never let a hard thing stop you"]) assert.ok(!addsPressure(t), t);
+});
+
+test("invisible names are refused, stacked accents trimmed, and joined scripts kept", () => {
+  assert.equal(clean("\u200b\u3164\u2800 \u200d", 30), "");
+  assert.equal(clean("Pa\u200bpa", 30), "Papa");
+  assert.ok(Array.from(clean("a" + "\u0301".repeat(50), 140)).length <= 6);
+  for (const t of ["क्‍या", "می‌خواهم", "👩‍🎓", "🙂"]) assert.equal(clean(t, 30), t.normalize("NFC"));
+});
+
+test("no link can claim to be the student's own notes", () => {
+  assert.equal(readLink(raw("n", { v: 1, id, w: "self", to: "A", from: "Papa", bad: "x" })), null);
 });

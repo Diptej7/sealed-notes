@@ -10,24 +10,34 @@ A student asks a few people they trust for three short notes: one for an ordinar
 
 | Part | Status |
 | --- | --- |
-| Link format, and the rules for which note opens when | Works, 21 automated tests |
+| Link format, and the rules for which note opens when | Works |
 | Test version of the whole flow, in a web page | Works in desktop Chrome at phone size; not tried on a real phone |
-| Approval page | Works; the wording has had no legal review |
-| Reporting a bad note | Not started: needs a contact email |
+| Approval page and privacy policy | Drafted; neither has had a legal review |
+| Reporting a bad note | Button in place, not connected: set the address in `web/config.js` |
 | Android app and lock screen wallpaper | Not started |
 | Public hosting for the web page | Not set up, so links only work on your own computer |
 
 ## Try it
 
-You need Node 20 or newer and Python 3. There is nothing to install.
+You need Node 20 or newer, Chrome and Python 3.
 
 ```sh
-npm test                                  # run the tests
+npm install                               # once: test library and the check before each push
+npm test                                  # run every test
 npm run web                               # serve the page on http://localhost:8080
 npm run invite -- "Aarav" 2027-04-02      # in a second terminal: make an invitation link
 ```
 
 Open http://localhost:8080 to play both sides: the student and the writer. The buttons marked "Test only" pass notes across without sending anything, and the slider moves the date so you can watch notes open. The last command is only needed to try the writer's side alone.
+
+## Tests
+
+| Kind | What it covers | Run |
+| --- | --- | --- |
+| Unit, `test/unit` | Links, which note opens when, wording checks | `npm run test:unit` |
+| Flow, `test/flow` | The real page in Chrome: approval, exam morning, blocking, drafts, bad data, accessibility | `npm run test:flow` |
+
+Both run before every `git push` once you have run `npm install`, and again on GitHub for every push and pull request. When you fix a bug, add a test that fails without the fix.
 
 ## How it works
 
@@ -45,8 +55,9 @@ There is no server, account or database. The notes are inside the link itself, a
 
 ```
 web/        the test version: app.js (screens), box.js (which note opens when),
-            notelink.js (links), terms.js (approval page), gentle.js (wording check)
-test/       tests for the links, the schedule and the wording check
+            notelink.js (links), terms.js (approval page), gentle.js (wording check),
+            config.js (report address), privacy.html
+test/       unit and flow tests
 scripts/    makes an invitation link by hand until the app exists
 docs/       BRD, MVP2 placeholder and link format
 ```

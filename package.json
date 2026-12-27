@@ -4,9 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
+    "test": "npm run test:unit && npm run test:flow",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:flow": "node --test test/flow/*.test.js",
+    "prepare": "git config core.hooksPath .githooks || true",
     "invite": "node scripts/invite.js",
     "web": "python3 -m http.server 8080 --directory web"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
 }

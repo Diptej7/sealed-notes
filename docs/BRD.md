@@ -1,6 +1,6 @@
 # Business requirements: Sealed Notes MVP1
 
-Owner: Diptej · Version 0.2 · 27 December 2026 · Status: Diptej is testing the flow himself before anyone else sees it
+Owner: Diptej · Version 0.3 · 27 December 2026 · Status: Diptej is testing the flow himself before anyone else sees it
 
 ## 1. The short version
 
@@ -56,6 +56,14 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 | R5 | Each note has a specific prompt, not a blank box. | All three prompts are shown | Must |
 | R6 | The page suggests a softer angle when wording adds pressure, but never blocks it. | English only in MVP1 | Should |
 
+### Keeping a writer's work
+
+| ID | Requirement | Done when | Level |
+| --- | --- | --- | --- |
+| R23 | A writer's draft and sealed message survive a reload or going back, and can be removed from the phone. | Tested by reloading at each step | Must |
+| R24 | The message can be sent to WhatsApp in one tap, or copied. | Tested on real Android phones and iPhones | Must |
+| R25 | Screens work with a screen reader, large text and right-to-left languages. | Flow tests pass, then checked by hand on a phone | Must |
+
 ### Send first
 
 | ID | Requirement | Done when | Level |
@@ -68,18 +76,19 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 
 | ID | Requirement | Done when | Level |
 | --- | --- | --- | --- |
-| R7 | Tapping a reply shows who it is from and asks before adding it, without revealing the notes. | Nothing is added until the student accepts. Tapping the same reply twice adds it once | Must |
-| R8 | Ordinary notes are spread evenly over the days left. Other days show only the days left. | A late reply changes future days only | Must |
-| R9 | "Rough day" opens one bad-day note, from the app or a home screen widget. If none are left, it says so kindly. | Two taps at most from the home screen | Must; widget is Should |
-| R10 | Exam-morning notes open at 5:00 on the exam date in the phone's own time. One shows on the lock screen and the rest in the app. | Correct after a restart and a time zone change | Must |
+| R7 | Tapping a reply shows who it is from and asks before adding it, without revealing the notes. | Nothing is added until the student accepts, and they can read the notes first. A name already in the box from a different sender is pointed out. Tapping the same reply twice adds it once | Must |
+| R8 | Ordinary notes are spread evenly over the days left. Nothing opens the moment it is added: the first opens the next day, unless the exam is tomorrow. Other days show only the days left. | A late reply changes future days only | Must |
+| R9 | "Rough day" opens one bad-day note, from the app or a home screen widget. It never appears on the lock screen. A helpline is always shown beside it, including when no notes are left. | Two taps at most from the home screen | Must; widget is Should |
+| R10 | From the evening before, the student chooses which exam-morning note goes on the lock screen, seeing who wrote each one. It appears at 5:00 on the exam date in the phone's own time. If they choose nothing, the lock screen shows who wrote, never the words. | Correct after a restart and a time zone change | Must |
 | R11 | The lock screen updates by itself. Where live wallpaper is not supported, a still image is used and the student is warned first. | Tested on Xiaomi, Samsung and one of Oppo, Vivo or Realme | Must |
 
 ### Staying safe
 
 | ID | Requirement | Done when | Level |
 | --- | --- | --- | --- |
-| R12 | The student can read any note early, hide it for good, or block a writer. Blocking works per browser, so it can be got around by clearing the browser. | Each takes three taps or fewer | Must |
+| R12 | The student can read any note early, hide it for good, or block a writer. Blocking works per browser, so it can be got around by clearing the browser, and it covers everyone who shares that phone. The student is told who else it removes and can unblock. | Each takes three taps or fewer | Must |
 | R13 | The app has terms of use and an in-app way to report a note. | Meets [Google's rules for content from other people](https://support.google.com/googleplay/android-developer/answer/9876937?hl=en) | Must |
+| R26 | A privacy policy is published and linked from the app and the Play listing, as [Google requires](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en) even when nothing is collected. | Reviewed, with a contact address | Must |
 | R14 | Notes stay on the phone. The app has no account, ads, trackers or internet permission. | Checked in the final build | Must |
 | R15 | "Delete everything" removes all notes and settings. | Nothing is left after a restart | Must |
 | R16 | The app never shows marks, ranks, streaks or guilt. | Reviewed on every screen | Must |
@@ -136,3 +145,6 @@ Google requires new personal accounts to have [12 testers opted in for 14 days i
 4. Where will the web page live? It needs a public address. GitHub Pages is free only if the repo is public. For replies to open straight in the app, we must control the root of that address.
 5. Which email address should reports of bad notes go to? R13 cannot be finished without one.
 6. Who will review the approval page wording? It is a draft and has had no legal review.
+7. How do we fill quiet days? Five people's notes open on only about 6 of 91 days.
+8. Do we need more than one exam date in MVP1? One date suits JEE, but not GCSEs or school boards.
+9. Where do the first 400 or so students come from? Sharing alone is unlikely to reach 1,000.

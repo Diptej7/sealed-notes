@@ -8,40 +8,44 @@
 <title>Sealed Notes test version</title>
 <meta name="claude:search" content="A test version of Sealed Notes, an app where a student collects short notes from friends and family that open one by one until exam morning. You can play the student and the writer, agree to the approval page, seal notes, and move the date forward to see each note open on a sample lock screen.">
 <style>
-:root{color-scheme:light;--paper:#fff;--band:#efeafb;--ink:#231a3d;--soft:#5f5679;--night:#1d1538;--note:#fff1cc;--go:#5a37c8;--line:#d5cdea;--bad:#a3253a}
+:root{color-scheme:light;--paper:#fff;--band:#efeafb;--ink:#231a3d;--soft:#5f5679;--night:#1d1538;--note:#fff1cc;--go:#5a37c8;--line:#8a7eb0;--bad:#a3253a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--band);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--band);color:var(--ink);font:1.0625rem/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 main{max-width:480px;margin:0 auto;min-height:100vh;background:var(--paper);padding:28px 20px 48px}
-h1{font-size:32px;line-height:1.1;margin:0 0 10px;text-wrap:balance}
-h2{font-size:20px;line-height:1.25;margin:32px 0 6px}
+h1,h2,button,label{overflow-wrap:anywhere}h1:focus{outline:none}#phone{overflow-wrap:anywhere}
+h1{font-size:2rem;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h2{font-size:1.25rem;line-height:1.25;margin:32px 0 6px}
 p{margin:0 0 16px;color:var(--soft)}
 label,legend{display:block;font-weight:700;padding:0}
-.hint{display:block;color:var(--soft);font-size:15px;margin:0 0 8px}
+.hint{display:block;color:var(--soft);font-size:0.9375rem;margin:0 0 8px}
 input,textarea{width:100%;min-height:48px;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
 textarea{min-height:88px;resize:vertical}
 .field{margin:0 0 20px}
-.count{font-size:14px;color:var(--soft);text-align:right}
-.nudge{font-size:15px;padding:9px 12px;margin-top:6px;background:var(--note);border-radius:12px}
+.count{font-size:0.875rem;color:var(--soft);text-align:right}
+.nudge:empty{display:none}
+.nudge{font-size:0.9375rem;padding:9px 12px;margin-top:6px;background:var(--note);border-radius:12px}
 button{width:100%;min-height:50px;font:inherit;font-weight:700;color:#fff;background:var(--go);border:1.5px solid var(--go);border-radius:14px;padding:11px 14px;margin:0 0 10px;cursor:pointer}
 button.plain{background:#fff;color:var(--go)}
-button.small{width:auto;min-height:44px;font-size:15px;padding:6px 12px;margin:8px 6px 0 0}
+button.small{width:auto;min-height:44px;font-size:0.9375rem;padding:6px 12px;margin:8px 6px 0 0}
 button.danger{color:var(--bad);border-color:var(--bad);background:#fff}
-:focus-visible{outline:3px solid #ff9d3c;outline-offset:2px}
+:focus-visible{outline:3px solid #b34700;outline-offset:2px}
 .error{color:var(--bad);font-weight:700}
 ul{list-style:none;margin:0;padding:0}
 #points li{margin:0 0 16px}#points b{display:block}#points span,#points a{color:var(--soft)}a{color:var(--go)}
 .agree{display:flex;gap:12px;align-items:center;margin:20px 0 14px;padding:14px;background:var(--band);border-radius:12px;font-weight:700}
 .agree input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--go)}
 #phone{background:var(--night);color:#fff;border-radius:30px;padding:34px 20px 28px;min-height:430px;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 18px}
-#phoneDate{font-size:15px;opacity:.85}#phoneTime{font-size:58px;line-height:1.1;font-weight:300}
-#phoneNote{background:var(--note);color:var(--ink);border-radius:20px;padding:22px 18px;margin:auto 0;width:100%;font-size:21px;line-height:1.4;overflow-wrap:anywhere}
-#phoneNote b{display:block;font-size:16px;margin-top:12px;color:#7a3b00}
-#phoneLeft{font-size:22px;font-weight:700;color:#ffd37a;margin-top:auto;padding-top:18px}#phoneMore{font-size:15px;opacity:.85}
+#phoneDate{font-size:0.9375rem;opacity:.85}#phoneTime{font-size:3.625rem;line-height:1.1;font-weight:300}
+#phoneNote{background:var(--note);color:var(--ink);border-radius:20px;padding:22px 18px;margin:auto 0;width:100%;font-size:1.3125rem;line-height:1.4;overflow-wrap:anywhere}
+#phoneNote b{display:block;font-size:1rem;margin-top:12px;color:#7a3b00}
+#phoneLeft{font-size:1.375rem;font-weight:700;color:#ffd37a;margin-top:auto;padding-top:18px}#phoneMore{font-size:0.9375rem;opacity:.85}
 .test{background:var(--band);border-radius:16px;padding:14px 16px;margin:0 0 20px}
 .test input{accent-color:var(--go);padding:0;border:0;background:none}
-.note{border-top:1px solid var(--line);padding:14px 0}
-.note .words{font-size:18px;overflow-wrap:anywhere}.note .meta{font-size:15px;color:var(--soft)}
+.panel{background:var(--note);border-radius:16px;padding:16px;margin:0 0 20px}.panel h2{margin-top:0}.panel p{color:var(--ink)}.panel .words{font-size:1.25rem;overflow-wrap:anywhere;margin-bottom:8px}.row{border-top:1px solid #d9c48f;padding:10px 0}
+a.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;font-weight:700;color:#fff;background:var(--go);border-radius:14px;padding:11px 14px;margin:0 0 10px;text-decoration:none}
+.note{border-top:1px solid #d5cdea;padding:14px 0}
+.note .words{font-size:1.125rem;overflow-wrap:anywhere}.note .meta{font-size:0.9375rem;color:var(--soft)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--go)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -59,10 +63,12 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 
   <section id="terms" hidden>
     <h1 id="termsTitle"></h1>
+    <p id="termsWhy" class="panel" hidden></p>
     <p>Please read this. You need to agree before you go on.</p>
     <ul id="points"></ul>
     <label class="agree"><input type="checkbox" id="agreeBox"> I've read this and I agree</label>
     <p id="termsError" class="error" role="alert" hidden>Tick the box first if you agree.</p>
+    <p><a href="./privacy.html">Privacy policy</a></p>
     <button id="agree">Continue</button>
     <button id="decline" class="plain">Not now</button>
   </section>
@@ -71,7 +77,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <h1>When is your exam?</h1>
     <p>Any exam, anywhere.</p>
     <form id="setupForm" novalidate>
-      <div class="field"><label for="name">Your first name or nickname</label><span class="hint">The people you ask will see this</span><input id="name" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label for="name">Your first name or nickname</label><span class="hint">The people you ask will see this</span><input id="name" dir="auto" maxlength="30" autocomplete="off"></div>
       <div class="field"><label for="date">Exam date</label><input id="date" type="date"></div>
       <p id="setupError" class="error" role="alert" hidden></p>
       <button type="submit">Make my box</button>
@@ -81,25 +87,38 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <section id="receive" hidden>
     <h1 id="receiveTitle"></h1>
     <p id="receiveText"></p>
+    <p id="receiveWarn" class="panel" hidden></p>
+    <div id="receiveWords" class="panel" hidden></div>
     <button id="accept">Add them to my box</button>
+    <button id="readFirst" class="plain">Read them first</button>
     <button id="refuse" class="plain">Not now</button>
   </section>
 
+  <section id="bye" hidden>
+    <h1 id="byeTitle"></h1>
+    <p id="byeText"></p>
+    <button id="byeBack" class="plain">Go back</button>
+  </section>
+
   <section id="box" hidden>
+    <h1>Your box</h1>
     <div id="phone" aria-label="How your lock screen would look">
       <div id="phoneDate"></div><div id="phoneTime"></div>
-      <div id="phoneNote" hidden></div>
+      <div id="phoneNote" dir="auto" hidden></div>
       <div id="phoneLeft"></div><div id="phoneMore"></div>
     </div>
     <div class="test"><label for="when">Test only: move the date</label><input id="when" type="range" min="0" value="0"><span id="whenText" class="hint"></span></div>
     <p id="status" role="status"></p>
+    <div id="morningPanel" class="panel" hidden><h2 id="morningTitle"></h2><p>Pick who you want on your lock screen for the exam. Read it first if you'd rather know.</p><div id="morningList"></div></div>
     <button id="rough">Rough day</button>
-    <p class="hint">Opens a note someone wrote for a day like this. If it's more than a rough day, talk to someone you trust or find a free helpline at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+    <div id="roughPanel" class="panel" tabindex="-1" hidden><div id="roughWords" class="words" dir="auto"></div><p id="roughFrom"></p><p>If it's more than a rough day, please talk to someone you trust. You can also find a free helpline at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>.</p></div>
+    <p class="hint">Opens a note someone wrote for a day like this. It stays off your lock screen.</p>
 
     <h2>Ask your people</h2>
     <p>Five is a good number. Try two classmates too: they may want their own box.</p>
     <div class="field"><label for="ask">Message to send</label><textarea id="ask" readonly rows="6"></textarea></div>
-    <button id="copyAsk">Copy the message</button>
+    <a id="waAsk" class="btn" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button id="copyAsk" class="plain">Copy the message</button>
     <button id="playWriter" class="plain">Test only: open it as the writer</button>
     <button id="self" class="plain">Write notes to myself</button>
 
@@ -108,6 +127,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 
     <details><summary>Settings</summary>
       <div class="field"><label for="moveDate">Change the exam date</label><input id="moveDate" type="date"></div>
+      <div id="blockedList"></div>
       <button id="seeTerms" class="plain">Read the agreement again</button>
       <button id="wipe" class="danger">Delete everything</button>
     </details>
@@ -117,13 +137,14 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <h1 id="writeTitle"></h1>
     <p>Write one, two or all three. Each stays hidden until its moment.</p>
     <form id="writeForm" novalidate>
-      <div class="field" id="toField"><label for="to">Who is it for?</label><span class="hint">The name they go by</span><input id="to" maxlength="30" autocomplete="off"></div>
-      <div class="field"><label for="ordinary">For an ordinary day</label><span class="hint">Something about them that makes you smile</span><textarea id="ordinary"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
-      <div class="field"><label for="bad">For a bad day</label><span class="hint">A time you saw them get through something hard</span><textarea id="bad"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
-      <div class="field"><label for="morning">For the morning of the exam</label><span class="hint">What you'd say to them at the door</span><textarea id="morning"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
-      <div class="field" id="fromField"><label for="from">Your name, as they know you</label><span class="hint">Papa, Riya, Coach</span><input id="from" maxlength="30" autocomplete="off"></div>
+      <div class="field" id="toField"><label for="to">Who is it for?</label><span class="hint">The name they go by</span><input id="to" dir="auto" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label for="ordinary">For an ordinary day</label><span class="hint" id="ordinaryHint">Something about them that makes you smile</span><textarea id="ordinary" dir="auto" aria-describedby="ordinaryHint ordinaryCount"></textarea><div class="count" id="ordinaryCount"></div><div class="nudge" role="status"></div></div>
+      <div class="field"><label for="bad">For a bad day</label><span class="hint" id="badHint">A time you saw them get through something hard</span><textarea id="bad" dir="auto" aria-describedby="badHint badCount"></textarea><div class="count" id="badCount"></div><div class="nudge" role="status"></div></div>
+      <div class="field"><label for="morning">For the morning of the exam</label><span class="hint" id="morningHint">What you'd say to them at the door</span><textarea id="morning" dir="auto" aria-describedby="morningHint morningCount"></textarea><div class="count" id="morningCount"></div><div class="nudge" role="status"></div></div>
+      <div class="field" id="fromField"><label for="from">Your name, as they know you</label><span class="hint">Papa, Riya, Coach</span><input id="from" dir="auto" maxlength="30" autocomplete="off"></div>
       <p id="writeError" class="error" role="alert" hidden></p>
       <button type="submit">Seal the notes</button>
+      <button type="button" id="writeBack" class="plain" hidden>Back to my box</button>
     </form>
   </section>
 
@@ -131,9 +152,12 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <h1>Sealed</h1>
     <p id="doneText"></p>
     <div class="field"><label for="reply">Message to send</label><textarea id="reply" readonly rows="5"></textarea></div>
-    <button id="copyReply">Copy the message</button>
+    <a id="waReply" class="btn" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button id="copyReply" class="plain">Copy the message</button>
     <button id="playStudent" class="plain">Test only: open it as the student</button>
+    <button id="more" class="plain">Add more notes for the same person</button>
     <button id="again" class="plain">Write some for someone else</button>
+    <button id="forget" class="danger">Remove this from my phone</button>
   </section>
 </main>
 <script type="module" src="./app.js"></script>

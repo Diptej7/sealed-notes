@@ -27,7 +27,7 @@ Everything after the `#` is JSON, encoded as UTF-8 and then base64url without `=
 
 - Reject damaged data, an unknown version or a missing required field. Show "This link looks cut off".
 - Ignore fields you do not know.
-- Treat every value as plain text. Remove control characters and text-direction overrides, and cut to length again. Never trust that the page did it.
+- Treat every value as plain text. Remove control characters, text-direction overrides and invisible fillers, trim stacks of accents, and cut to length again. Keep joiners (U+200C, U+200D), which Hindi, Persian and emoji need. Never trust that the page did it.
 - Use `id` to ignore a reply that was already added.
 - Refuse a reply whose `w` the student has blocked.
 - Show who it is from and ask before adding.

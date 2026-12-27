@@ -10,15 +10,18 @@ export const KINDS = ["ordinary", "bad", "morning"];
 const isId = (value) => typeof value === "string" && /^[a-z0-9]{8,32}$/.test(value);
 const count = (s) => Array.from(s).length;
 
-// Plain text only: no control characters, no direction overrides, single spaces.
+// Plain text only: no control characters, direction overrides, invisible fillers or towers of
+// accents. Joiners (U+200C, U+200D) stay, because Hindi, Persian and emoji need them.
 export function clean(value, max) {
   if (typeof value !== "string") return "";
   const text = value
     .normalize("NFC")
     .replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, " ")
+    .replace(/[\u00ad\u115f\u1160\u200b\u200e\u200f\u2060-\u2064\u2800\u3164\ufeff\uffa0]/g, "")
+    .replace(/(\p{M}{4})\p{M}+/gu, "$1")
     .replace(/\s+/g, " ")
     .trim();
-  return Array.from(text).slice(0, max).join("");
+  return /[\p{L}\p{N}\p{P}\p{S}]/u.test(text) ? Array.from(text).slice(0, max).join("") : "";
 }
 
 export function isDate(value) {
