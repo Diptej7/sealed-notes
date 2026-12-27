@@ -26,7 +26,7 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 - Repeat-year students describe [loneliness](https://www.reddit.com/r/JEENEETards/comments/1oogyj4/loneliness_during_drop_year/), and GRE students with jobs [look for company](https://www.reddit.com/r/GRE/comments/1srhluq/gre_prep_fulltime_job_burnout_looking_for_study/).
 - Asked what motivates them, some JEE students named [their parents](https://www.reddit.com/r/JEENEETards/comments/106ig0e/share_a_picturevideo_that_gets_you_motivated_to/).
 - [LockLove](https://play.google.com/store/apps/details?id=com.locklove.app), which puts a partner's messages on the lock screen, has about 11,700 installs in nearly nine months and a 4.8 rating from 114 ratings.
-- We found no exam version on Google Play.
+- The idea itself is not new. [Midnight Jar](https://midnightjar.app/open-when-jar) lets friends seal notes through one link and suggests it for finals week, and LockLove suggests exam good-luck messages. We found no app made for exams that combines sealed notes, the lock screen and no server. That helps the pitch but does not stop anyone copying it.
 
 ## 4. What MVP1 must do
 
@@ -79,7 +79,7 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 | R7 | Tapping a reply shows who it is from and asks before adding it, without revealing the notes. | Nothing is added until the student accepts, and they can read the notes first. A name already in the box from a different sender is pointed out. Tapping the same reply twice adds it once | Must |
 | R8 | Ordinary notes are spread evenly over the days left. Nothing opens the moment it is added: the first opens the next day, unless the exam is tomorrow. On quiet days an opened note comes back every third day; otherwise the screen shows the days left. | A late reply changes future days only | Must |
 | R9 | "Rough day" opens one bad-day note, from the app or a home screen widget. It never appears on the lock screen. A helpline is always shown beside it, including when no notes are left. | Two taps at most from the home screen | Must; widget is Should |
-| R10 | From the evening before, the student chooses which exam-morning note goes on the lock screen, seeing who wrote each one. It appears at 5:00 on the exam date in the phone's own time. If they choose nothing, the lock screen shows who wrote, never the words. | Correct after a restart and a time zone change | Must |
+| R10 | From the evening before, the student chooses which exam-morning note goes on the lock screen, seeing who wrote each one. It appears at 5:00 on the exam date in the phone's own time, or a little later in still-picture mode. If they choose nothing, the lock screen shows who wrote, never the words. | Correct after a restart and a time zone change | Must |
 | R11 | The lock screen updates by itself. Where live wallpaper is not supported, a still image is used and the student is warned first. | Tested on Xiaomi, Samsung and one of Oppo, Vivo or Realme | Must |
 
 ### Staying safe
@@ -87,7 +87,7 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 | ID | Requirement | Done when | Level |
 | --- | --- | --- | --- |
 | R12 | The student can read any note early, hide it for good, or block a writer. Blocking works per browser, so it can be got around by clearing the browser, and it covers everyone who shares that phone. The student is told who else it removes and can unblock. | Each takes three taps or fewer | Must |
-| R13 | The app has terms of use and an in-app way to report a note. | Meets [Google's rules for content from other people](https://support.google.com/googleplay/android-developer/answer/9876937?hl=en) | Must |
+| R13 | The app has terms of use and an in-app way to report or block, including before a note is added. | Meets [Google's rules for content from other people](https://support.google.com/googleplay/android-developer/answer/9876937?hl=en) | Must |
 | R26 | A privacy policy is published and linked from the app and the Play listing, as [Google requires](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en) even when nothing is collected. | Reviewed, with a contact address | Must |
 | R14 | Notes stay on the phone. The app has no account, ads, trackers or internet permission. | Checked in the final build | Must |
 | R15 | "Delete everything" removes all notes and settings. | Nothing is left after a restart | Must |
@@ -141,8 +141,8 @@ Google requires new personal accounts to have [12 testers opted in for 14 days i
 
 1. Which test phones can you borrow, and which 5 students can you ask?
 2. Is 12 hours a week realistic in January?
-3. What is the final name? Our Play search found no app called exactly "Sealed Notes", but trademarks have not been checked. [Gullak](https://play.google.com/store/apps/details?id=com.sanket0x.gullak) calls itself a "sealed note jar".
-4. Where will the web page live? It needs a public address. GitHub Pages is free only if the repo is public. For replies to open straight in the app, we must control the root of that address.
-5. Which email address should reports of bad notes go to? R13 cannot be finished without one.
-6. Who will review the approval page wording? It is a draft and has had no legal review.
+3. What is the final name? An iPhone app is [already called Sealed Notes](https://apps.apple.com/us/app/sealed-notes/id6762552962), and [Gullak](https://play.google.com/store/apps/details?id=com.sanket0x.gullak) calls itself a "sealed note jar". Choose another before the first Play upload, and have trademarks checked.
+4. Which domain will we buy? The page is on GitHub Pages for now. Links stay in chats for months, and whoever controls the address controls what they open, so move to our own domain before launch and keep it renewed.
+5. Which permanent email address should reports go to? A personal one is in use for now and is visible to everyone.
+6. Who will review the approval page wording? It is a draft and has had no legal review. Ask in particular about consent for users under 18 in India, the UK and the EU.
 7. Where do the first 400 or so students come from? Sharing alone is unlikely to reach 1,000.

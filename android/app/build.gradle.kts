@@ -3,7 +3,7 @@ plugins { id("com.android.application") }
 // web/config.js is the one place for these settings.
 val config = file("../../web/config.js").readText()
 fun setting(name: String) = Regex("""export const $name = "([^"]*)"""").find(config)?.groupValues?.get(1) ?: error("$name is missing from web/config.js")
-val webHost = Regex("https://([^/]+)/.*").matchEntire(setting("WEB_ADDRESS"))?.groupValues?.get(1) ?: "sealed-notes.invalid"
+val (webHost, webPath) = Regex("https://([^/]+)(/.*)").matchEntire(setting("WEB_ADDRESS"))?.destructured ?: error("WEB_ADDRESS must be a full https address")
 
 android {
     namespace = "com.diptej7.sealednotes"
@@ -15,7 +15,16 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         manifestPlaceholders["webHost"] = webHost
+        manifestPlaceholders["webPath"] = webPath
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    // One shared key for test builds, so a new one installs over the old one and keeps its notes.
+    // It protects nothing and is public. The Play Store build needs its own private key.
+    signingConfigs.getByName("debug") {
+        storeFile = file("test-builds.keystore")
+        storePassword = "android"
+        keyAlias = "androiddebugkey"
+        keyPassword = "android"
     }
     // The screens are the web page itself, copied in as they are.
     sourceSets["main"].assets.srcDir("../../web")

@@ -93,6 +93,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <button id="accept">Add them to my notes</button>
     <button id="readFirst" class="plain">Read them first</button>
     <button id="refuse" class="plain">Not now</button>
+    <button id="blockFirst" class="danger">Block this sender</button>
+    <button id="reportFirst" class="danger">Report these notes</button>
+    <p id="receiveStatus" role="status"></p>
   </section>
 
   <section id="bye" hidden>
@@ -139,7 +142,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <button id="self" class="plain">Write notes to myself</button>
 
     <h2>Got a reply?</h2>
-    <form id="pasteForm" novalidate><div class="field"><label for="paste">Paste the message here</label><span class="hint">Tapping the link in the message works too</span><textarea id="paste" rows="3"></textarea></div>
+    <form id="pasteForm" novalidate><div class="field"><label for="paste">Paste the message here</label><span class="hint">Tapping the link in the message works too. Keep these messages: if you change phones, they bring your notes back</span><textarea id="paste" rows="3"></textarea></div>
     <p id="pasteError" class="error" role="alert" hidden></p>
     <button type="submit" class="plain">Open it</button></form>
 

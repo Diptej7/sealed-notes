@@ -29,8 +29,9 @@ class StillPicture : BroadcastReceiver() {
         fun isOn(context: Context) = Store(context).get(KEY) == "true"
 
         fun turnOn(context: Context): Boolean {
-            if (!update(context)) return false
-            return Store(context).set(KEY, "true")
+            if (update(context)) return Store(context).set(KEY, "true")
+            alarms(context).cancel(alarm(context))
+            return false
         }
 
         fun turnOff(context: Context) {
@@ -44,6 +45,7 @@ class StillPicture : BroadcastReceiver() {
         }
 
         fun update(context: Context): Boolean = runCatching {
+            planNext(context) // first, so one failure doesn't stop tomorrow's picture
             val manager = WallpaperManager.getInstance(context)
             if (!manager.isWallpaperSupported || !manager.isSetWallpaperAllowed) return false
             val size = Point()
@@ -52,7 +54,6 @@ class StillPicture : BroadcastReceiver() {
             val picture = Bitmap.createBitmap(minOf(size.x, size.y), maxOf(size.x, size.y), Bitmap.Config.ARGB_8888)
             Painter(context.resources).draw(Canvas(picture), Store(context).screen())
             manager.setBitmap(picture, null, false, WallpaperManager.FLAG_LOCK)
-            planNext(context)
             true
         }.getOrDefault(false)
 

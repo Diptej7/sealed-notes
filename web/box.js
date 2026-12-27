@@ -125,6 +125,8 @@ export const alsoFrom = (box, note) =>
 export function blockWriter(box, writer, name) {
   const notes = box.notes.filter((n) => n.writer !== writer);
   const blocked = [...box.blocked.filter((b) => b.writer !== writer), { writer, name }];
-  return { ...box, notes, blocked, morningKey: notes.some((n) => n.key === box.morningKey) ? box.morningKey : null };
+  // Forget their replies too, so an old link works again after an unblock.
+  const gone = box.notes.filter((n) => n.writer === writer).map((n) => n.key.slice(0, n.key.lastIndexOf("-")));
+  return { ...box, notes, blocked, seen: box.seen.filter((id) => !gone.includes(id)), morningKey: notes.some((n) => n.key === box.morningKey) ? box.morningKey : null };
 }
 export const unblock = (box, writer) => ({ ...box, blocked: box.blocked.filter((b) => b.writer !== writer) });

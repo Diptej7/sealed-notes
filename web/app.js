@@ -189,6 +189,10 @@ $("setupForm").onsubmit = (e) => {
   showBox();
 };
 $("setupForm").oninput = () => fail("setupError", "");
+// Nobody sees a note, or can read it early, before agreeing.
+function received(link) {
+  withApproval("student", () => showReceive(link), `${link.from} sealed ${plural(Object.keys(link.notes).length, "note")} for you.`);
+}
 function showReceive(link) {
   incoming = link;
   readIncoming = false;
@@ -199,6 +203,8 @@ function showReceive(link) {
   $("receiveWarn").textContent = copycat ? `You already have notes from another "${link.from}". This came from a different phone or browser, so check with them first.` : "";
   $("receiveWords").hidden = true;
   $("readFirst").hidden = false;
+  $("blockFirst").hidden = !box;
+  $("receiveStatus").textContent = "";
   show("receive");
 }
 const LABEL = { ordinary: "an ordinary day", bad: "a bad day", morning: "exam morning" };
@@ -212,6 +218,17 @@ $("readFirst").onclick = () => {
   $("receiveWords").focus();
 };
 $("accept").onclick = startStudent;
+sure($("blockFirst"), "Their other notes will go too. Tap again to block", () => {
+  const { writer, from } = incoming;
+  incoming = null;
+  update((b) => Box.blockWriter(b, writer, from));
+  dropHash();
+  say(`${from} is blocked. Nothing was added.`);
+  if (box) showBox();
+});
+$("reportFirst").onclick = () => {
+  $("receiveStatus").textContent = report(incoming.from, KINDS.filter((k) => incoming.notes[k]).map((k) => incoming.notes[k]).join("\n"));
+};
 $("refuse").onclick = () => { incoming = null; dropHash(); home(); };
 // Once a link is dealt with, forget it, so a reload doesn't offer it again.
 function dropHash() { try { history.replaceState(null, "", base); } catch { /* not allowed in some frames */ } }
@@ -291,10 +308,11 @@ $("pasteForm").onsubmit = (e) => {
   const link = findLink($("paste").value);
   if (link?.type !== "notes") return fail("pasteError", "There's no complete note link in that. Copy the whole message and try again.", "paste");
   $("pasteForm").reset();
-  showReceive(link);
+  received(link);
 };
 $("pasteForm").oninput = () => fail("pasteError", "");
-const whatsapp = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+// Opens the WhatsApp app directly. A https://wa.me link would send the notes to a web server first.
+const whatsapp = (text) => `whatsapp://send?text=${encodeURIComponent(text)}`;
 
 // From the evening before, the student chooses which note greets them.
 function drawMorning(left) {
@@ -325,21 +343,21 @@ function drawNotes() {
       make("div", { className: "words", dir: "auto", textContent: open ? n.text : "Sealed" }),
       make("div", { className: "meta", textContent: about }));
     if (!open) row.append(smallButton("Read early", about, () => { update((b) => Box.openNote(b, n.key, today())); drawBox(); }, { ask: "Tap again to open it now" }));
-    row.append(smallButton("Hide", about, () => hide(n), { ask: "Tap again to hide for good" }));
+    row.append(smallButton("Hide", about, () => hide(n), { ask: "This erases the words, so report it first if you need to. Tap again to hide" }));
     if (n.writer !== Box.SELF) {
       const others = Box.alsoFrom(box, n);
       row.append(
         smallButton("Block", about, () => { update((b) => Box.blockWriter(b, n.writer, n.from)); say(`${n.from}'s notes are gone, and new ones won't be added.`); drawBox(); $("status").scrollIntoView({ block: "center" }); },
           { danger: true, ask: others.length ? `This also removes ${list(others)}, sent from the same phone. Tap again to block` : "Tap again to block" }),
-        smallButton("Report", about, () => report(n)));
+        smallButton("Report", about, () => { say(report(n.from, n.text)); $("status").scrollIntoView({ block: "center" }); }));
     }
     return row;
   }));
 }
-function report(n) {
-  if (REPORT_EMAIL) location.href = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent("Report a note")}&body=${encodeURIComponent(`From: ${n.from}\nNote: ${n.text}\n\nWhat's wrong with it?\n`)}`;
-  say(REPORT_EMAIL ? `If no email opened, write to ${REPORT_EMAIL}.` : "Reporting isn't connected in this test version. You can hide the note or block the sender now. If it scared or threatened you, please show it to an adult you trust.");
-  $("status").scrollIntoView({ block: "center" });
+// Opens an email the student can read and change before sending. Returns what to tell them.
+function report(from, words) {
+  location.href = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent("Report a note")}&body=${encodeURIComponent(`From: ${from}\nNote: ${words}\n\nWhat's wrong with it?\n`)}`;
+  return `If no email opened, write to ${REPORT_EMAIL}. We only see what you send. If the note scared or threatened you, please show it to an adult you trust now.`;
 }
 $("when").oninput = () => { offset = Number($("when").value); store.set("offset", offset); say(""); $("roughPanel").hidden = true; drawBox(); };
 $("rough").onclick = () => {
@@ -445,7 +463,7 @@ function showDone(sent) {
   show("done");
 }
 $("copyReply").onclick = () => copy("reply", $("copyReply"));
-$("playStudent").onclick = () => { invite = null; showReceive(readLink($("reply").dataset.link)); };
+$("playStudent").onclick = () => { invite = null; received(readLink($("reply").dataset.link)); };
 $("more").onclick = () => showWrite();
 $("again").onclick = () => { invite = null; dropHash(); startWriter(); };
 sure($("forget"), "Sent it already? Tap again to remove", () => {
@@ -471,7 +489,7 @@ function open(text) {
   invite = null; toSelf = false;
   const link = findLink(text);
   if (link?.type === "invite") { invite = link; return startWriter(); }
-  if (link?.type === "notes") return MODE === "web" ? showInApp(link, text) : showReceive(link);
+  if (link?.type === "notes") return MODE === "web" ? showInApp(link, text) : received(link);
   home();
   if (/#[an]=|sealednotes:/.test(text)) { $("homeError").hidden = false; say("That link looks cut off. Ask for it to be sent again."); }
 }

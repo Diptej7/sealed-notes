@@ -4,11 +4,13 @@
 
 `npm run check:release` lists what is missing. At the moment that is:
 
-- **The web address.** The `web/` folder needs a public https address. GitHub Pages works, but on a free GitHub plan the repo must be public. Put the address in `WEB_ADDRESS`.
-- **The report address.** Put an email you will check in `REPORT_EMAIL`, and in `web/privacy.html`.
 - **A legal read** of the approval page and privacy policy. Then remove the word "Draft" from both.
 
-Decide on the final name and `APP_ID` now. The ID can't change after the first upload.
+These work today but are temporary. Change them before launch:
+
+- **The name and `APP_ID`.** An iPhone app is already called Sealed Notes. The ID can't change after the first upload.
+- **The web address.** It is on GitHub Pages. Buy a domain, renew it automatically and put it in `WEB_ADDRESS`. Old links stop working when it changes.
+- **The report address.** Replace the personal email in `web/config.js` and `web/privacy.html` with an inbox made for this.
 
 ## 2. Try it on real phones
 
@@ -22,7 +24,7 @@ Install the APK from the newest green run under **Actions**, in "sealed-notes-ap
 
 ## 3. Sign it
 
-In Android Studio, open the `android` folder and choose Build, Generate Signed App Bundle. It will help you make a signing key. **Keep the key file and its passwords somewhere safe and never add them to this repo.** `.gitignore` already leaves key files out.
+In Android Studio, open the `android` folder and choose Build, Generate Signed App Bundle. It will help you make a signing key. **Keep the key file and its passwords somewhere safe and never add them to this repo.** `.gitignore` leaves key files out, except the public one used for test builds. Testers must uninstall a test build before installing from Play, which removes their notes, so ask them to keep the messages.
 
 ## 4. Make links open straight in the app
 

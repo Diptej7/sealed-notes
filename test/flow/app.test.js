@@ -31,11 +31,11 @@ check("approval: nobody gets past without ticking the box", async (page) => {
   for (const start of [app.url, app.invite("Rohan", fromToday(30)), app.notes({})]) {
     await go(page, start);
     if (start === app.url) await page.click("[data-go=student]");
-    if (start.includes("#n=")) await page.click("#accept");
     assert.equal(await view(page), "terms");
     await page.click("#agree");
     assert.equal(await view(page), "terms");
     assert.ok(await page.isVisible("#termsError"));
+    assert.ok(!(await text(page, "main")).includes("morning words"));
   }
 });
 check("approval: saying no saves nothing", async (page) => {
@@ -146,7 +146,7 @@ check("block: says who else on the same phone it removes, and can be undone", as
   await button.click();
   await page.click("summary");
   await page.click("text=Unblock");
-  await receive(page, app.notes({ id: "reply0003" }));
+  await receive(page, app.notes({}));
   assert.match(await text(page, "#status"), /safely in/);
 });
 check("delete: clears everything, in other tabs too, and the link isn't offered again", async (page) => {
@@ -209,7 +209,7 @@ check("writing: the sealed message is still there when the writer comes back", a
   await go(page, link);
   assert.equal(await view(page), "done");
   assert.match(await page.inputValue("#reply"), /#n=/);
-  assert.match(await page.getAttribute("#waReply", "href"), /^https:\/\/wa\.me\/\?text=.+%23n%3D/);
+  assert.match(await page.getAttribute("#waReply", "href"), /^whatsapp:\/\/send\?text=.+%23n%3D/);
   await twice(page, "#forget");
   assert.ok(await page.evaluate(() => !Object.keys(localStorage).some((k) => /sealed|draft/.test(k))));
 });
@@ -244,9 +244,9 @@ check("journey: a parent sends first and a new student ends up with the notes", 
   const link = (await page.inputValue("#reply")).split(": ").pop();
   const student = await app.page();
   await student.goto(link);
-  assert.match(await text(student, "#receiveTitle"), /Riya sealed 2 notes for you/);
-  await student.click("#accept");
+  assert.match(await text(student, "#termsWhy"), /Riya sealed 2 notes for you/);
   await agree(student);
+  await student.click("#accept");
   assert.equal(await student.inputValue("#name"), "Meera");
   await student.fill("#date", fromToday(40));
   await student.click("#setupForm button");
@@ -413,6 +413,7 @@ check("app: keeps data with Android, shows no test controls, and sets the wallpa
 check("app: opens a shared message at start and while running, and Back works", async (page) => {
   await inApp(page, `Notes for you: ${app.notes({})}`);
   await page.goto(app.url);
+  await agree(page);
   assert.equal(await view(page), "receive");
   assert.equal(await page.evaluate(() => window.sealedNotes.back()), true);
   assert.equal(await view(page), "home");
@@ -427,4 +428,19 @@ check("app: the Rough day button on the home screen opens a note", async (page) 
   await page.click("#accept");
   await page.evaluate(() => window.sealedNotes.rough());
   assert.match(await text(page, "#roughWords"), /bad-day words/);
+});
+
+// ---- Reporting ----
+check("report and block: both work before a note is ever added", async (page) => {
+  await makeBox(page, app);
+  await receive(page, app.notes({ writer: "writer002", id: "reply0002", from: "Mum" }));
+  await go(page, app.notes({ from: "Someone" }));
+  await page.click("#reportFirst");
+  assert.match(await text(page, "#receiveStatus"), /write to \S+@\S+/);
+  await twice(page, "#blockFirst");
+  assert.match(await text(page, "#status"), /Someone is blocked/);
+  assert.ok(!(await text(page, "#notes")).includes("Someone"));
+  assert.match(await text(page, "#notes"), /Mum/);
+  await receive(page, app.notes({ id: "reply0003" }));
+  assert.match(await text(page, "#status"), /You blocked this sender/);
 });

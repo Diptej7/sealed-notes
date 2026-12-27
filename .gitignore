@@ -11,6 +11,7 @@ local.properties
 *.aab
 *.jks
 *.keystore
+!android/app/test-builds.keystore
 keystore.properties
 .idea/
 *.iml
