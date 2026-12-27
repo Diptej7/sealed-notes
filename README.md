@@ -1,8 +1,8 @@
-# Sealed Notes
+# ExamCheer
 
 Notes from your people, opened one by one on your lock screen until exam morning.
 
-A student asks a few people they trust for three short notes: one for an ordinary day, one for a bad day, and one for the morning of the exam. Each stays hidden until its moment. It works for any exam in any country. "Sealed Notes" is a working name.
+A student asks a few people they trust for three short notes: one for an ordinary day, one for a bad day, and one for the morning of the exam. Each stays hidden until its moment. It works for any exam in any country.
 
 ## Where things stand
 
@@ -17,7 +17,7 @@ A student asks a few people they trust for three short notes: one for an ordinar
 
 ## Try it
 
-**On a phone:** open the newest green run under Actions, download "sealed-notes-apk", unzip it and install the APK.
+**On a phone:** open the newest green run under Actions, download "examcheer-apk", unzip it and install the APK.
 
 **On a computer:** you need Node 20 or newer, Chrome and Python 3.
 

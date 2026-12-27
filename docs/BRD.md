@@ -1,10 +1,10 @@
-# Business requirements: Sealed Notes MVP1
+# Business requirements: ExamCheer MVP1
 
 Owner: Diptej · Version 1.0 · 27 December 2026 · Status: built; Diptej is testing it before anyone else sees it
 
 ## 1. The short version
 
-Students preparing for a big exam often feel alone and reach for their phone without thinking. Sealed Notes puts a few words from people who care about them on the screen they already look at. The last notes open on exam morning.
+Students preparing for a big exam often feel alone and reach for their phone without thinking. ExamCheer puts a few words from people who care about them on the screen they already look at. The last notes open on exam morning.
 
 **Goal:** launch on Google Play by 31 January 2027 and reach 1,000 installs by 31 March 2027.
 
@@ -141,7 +141,7 @@ Google requires new personal accounts to have [12 testers opted in for 14 days i
 
 1. Which test phones can you borrow, and which 5 students can you ask?
 2. Is 12 hours a week realistic in January?
-3. What is the final name? An iPhone app is [already called Sealed Notes](https://apps.apple.com/us/app/sealed-notes/id6762552962), and [Gullak](https://play.google.com/store/apps/details?id=com.sanket0x.gullak) calls itself a "sealed note jar". Choose another before the first Play upload, and have trademarks checked.
+3. The name is **ExamCheer**, chosen on 27 December 2026. No match in the US trademark register or WIPO's global database, and no app with that name on Google Play or the App Store. WIPO's Indian records may be behind, so check the Indian register before launch. Still to do: buy a web address (examcheer.app and examcheer.com looked unregistered that day).
 4. Which domain will we buy? The page is on GitHub Pages for now. Links stay in chats for months, and whoever controls the address controls what they open, so move to our own domain before launch and keep it renewed.
 5. Which permanent email address should reports go to? A personal one is in use for now and is visible to everyone.
 6. Who will review the approval page wording? It is a draft and has had no legal review. Ask in particular about consent for users under 18 in India, the UK and the EU.

@@ -1,4 +1,4 @@
-package com.diptej7.sealednotes
+package com.diptej7.examcheer
 
 import org.json.JSONObject
 import java.time.LocalDate

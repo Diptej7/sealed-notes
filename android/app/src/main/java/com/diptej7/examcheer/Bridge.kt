@@ -1,4 +1,4 @@
-package com.diptej7.sealednotes
+package com.diptej7.examcheer
 
 import android.app.WallpaperManager
 import android.content.ActivityNotFoundException
@@ -8,7 +8,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.webkit.JavascriptInterface
 
-/** What the screens can ask Android to do. web/app.js uses it as window.SealedNotesAndroid. */
+/** What the screens can ask Android to do. web/app.js uses it as window.ExamCheerAndroid. */
 class Bridge(private val activity: MainActivity) {
     private val store = Store(activity)
 
@@ -33,7 +33,7 @@ class Bridge(private val activity: MainActivity) {
     @JavascriptInterface fun takeLink(): String = activity.takeLink()
 
     @JavascriptInterface fun copy(text: String) =
-        activity.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Sealed Notes", text))
+        activity.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("ExamCheer", text))
 
     @JavascriptInterface fun share(text: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)

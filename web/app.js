@@ -1,5 +1,5 @@
 // All the screens, for three places:
-//   app   inside the Android app, which passes itself in as window.SealedNotesAndroid
+//   app   inside the Android app, which passes itself in as window.ExamCheerAndroid
 //   web   the public page where people write notes
 //   test  on your own computer or in a claude.ai preview: both sides, with a date slider
 // Add ?web to a local address to see the public page.
@@ -12,10 +12,10 @@ import { REPORT_EMAIL, WEB_ADDRESS, APP_ID } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
 const VIEWS = ["home", "terms", "setup", "receive", "bye", "inApp", "box", "write", "done"];
-const native = window.SealedNotesAndroid || null;
+const native = window.ExamCheerAndroid || null;
 const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !location.search.includes("web");
 const MODE = native ? "app" : local || window !== window.top ? "test" : "web";
-const base = native ? WEB_ADDRESS || "https://sealed-notes.invalid/" : location.href.split(/[?#]/)[0];
+const base = native ? WEB_ADDRESS || "https://examcheer.invalid/" : location.href.split(/[?#]/)[0];
 document.querySelectorAll(".testOnly").forEach((e) => { e.hidden = MODE !== "test"; });
 document.querySelectorAll(".appOnly").forEach((e) => { e.hidden = MODE !== "app"; });
 $("goStudent").hidden = MODE === "web";
@@ -69,7 +69,7 @@ function show(view) {
   const heading = $(view).querySelector("h1");
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
-  document.title = `${heading.textContent} | Sealed Notes`;
+  document.title = `${heading.textContent} | ExamCheer`;
 }
 function fail(id, text, field) {
   $(id).textContent = text;
@@ -266,7 +266,7 @@ function drawBox() {
   if (screen.note) $("phoneNote").replaceChildren(screen.note.text, make("b", { textContent: screen.again ? `${screen.note.from}, again` : screen.note.from }));
   else $("phoneNote").replaceChildren(`Waiting for you: a note from ${list(screen.waiting)}`);
   $("phoneLeft").textContent = screen.left > 0 ? `${plural(screen.left, "day")} left` : screen.left === 0 ? "Today" : "That day is behind you";
-  $("phoneMore").textContent = screen.more ? `${screen.more} more in the app` : screen.choose ? "Open Sealed Notes to choose tomorrow's note" : "";
+  $("phoneMore").textContent = screen.more ? `${screen.more} more in the app` : screen.choose ? "Open ExamCheer to choose tomorrow's note" : "";
   const next = Box.nextOrdinary(box, now);
   $("summary").textContent = [
     screen.left > 0 ? `${plural(screen.left, "day")} left.` : screen.left === 0 ? "Today's the day." : "That day is behind you. Another paper? Change the date in Settings.",
@@ -482,7 +482,7 @@ $("preview").hidden = MODE !== "test" || window === window.top;
 // ---- Opening a link ----
 // Finds a link in whatever was shared or pasted: the whole message, or just the link.
 function findLink(text) {
-  const [, key, body] = /(?:#|sealednotes:\/\/)([an])[=/]([A-Za-z0-9_-]+)/.exec(text) || [];
+  const [, key, body] = /(?:#|examcheer:\/\/)([an])[=/]([A-Za-z0-9_-]+)/.exec(text) || [];
   return key ? readLink(`#${key}=${body}`) : null;
 }
 function open(text) {
@@ -491,18 +491,18 @@ function open(text) {
   if (link?.type === "invite") { invite = link; return startWriter(); }
   if (link?.type === "notes") return MODE === "web" ? showInApp(link, text) : received(link);
   home();
-  if (/#[an]=|sealednotes:/.test(text)) { $("homeError").hidden = false; say("That link looks cut off. Ask for it to be sent again."); }
+  if (/#[an]=|examcheer:/.test(text)) { $("homeError").hidden = false; say("That link looks cut off. Ask for it to be sent again."); }
 }
 function showInApp(link, text) {
   $("inAppTitle").textContent = `${link.from} sealed ${plural(Object.keys(link.notes).length, "note")} for ${link.to}`;
   const store = `https://play.google.com/store/apps/details?id=${APP_ID}`;
-  $("openApp").href = `intent://n/${text.split("#n=")[1]}#Intent;scheme=sealednotes;package=${APP_ID};S.browser_fallback_url=${encodeURIComponent(store)};end`;
+  $("openApp").href = `intent://n/${text.split("#n=")[1]}#Intent;scheme=examcheer;package=${APP_ID};S.browser_fallback_url=${encodeURIComponent(store)};end`;
   show("inApp");
 }
 
 if (native) {
   // Called by MainActivity.kt.
-  window.sealedNotes = {
+  window.examCheer = {
     resume() { const text = native.takeLink(); if (text) open(text); else if (box && !$("box").hidden) drawBox(); },
     rough() { if (box) { home(); if (!$("box").hidden) $("rough").click(); } },
     back() { if (!$("box").hidden || !$("home").hidden) return false; invite = incoming = null; toSelf = false; home(); return true; },

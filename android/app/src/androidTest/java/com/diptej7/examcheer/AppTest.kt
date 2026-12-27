@@ -1,4 +1,4 @@
-package com.diptej7.sealednotes
+package com.diptej7.examcheer
 
 import android.app.WallpaperManager
 import android.content.ComponentName

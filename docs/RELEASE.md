@@ -8,13 +8,13 @@
 
 These work today but are temporary. Change them before launch:
 
-- **The name and `APP_ID`.** An iPhone app is already called Sealed Notes. The ID can't change after the first upload.
+- **The name and `APP_ID`.** Now ExamCheer and `com.diptej7.examcheer`. Check the Indian trademark register first, because the ID can't change after the first upload.
 - **The web address.** It is on GitHub Pages. Buy a domain, renew it automatically and put it in `WEB_ADDRESS`. Old links stop working when it changes.
 - **The report address.** Replace the personal email in `web/config.js` and `web/privacy.html` with an inbox made for this.
 
 ## 2. Try it on real phones
 
-Install the APK from the newest green run under **Actions**, in "sealed-notes-apk". Check on a Xiaomi or POCO, a Samsung, and an Oppo, Vivo or Realme:
+Install the APK from the newest green run under **Actions**, in "examcheer-apk". Check on a Xiaomi or POCO, a Samsung, and an Oppo, Vivo or Realme:
 
 - [ ] The live wallpaper shows on the lock screen. If not, "My lock screen didn't change" works.
 - [ ] The words clear the clock, the fingerprint area and any buttons.

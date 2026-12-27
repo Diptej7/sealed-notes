@@ -1,4 +1,4 @@
-package com.diptej7.sealednotes
+package com.diptej7.examcheer
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
             settings.javaScriptEnabled = true
             settings.allowFileAccess = false
             settings.allowContentAccess = false
-            addJavascriptInterface(Bridge(this@MainActivity), "SealedNotesAndroid")
+            addJavascriptInterface(Bridge(this@MainActivity), "ExamCheerAndroid")
             webViewClient = object : WebViewClient() {
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) = assets.shouldInterceptRequest(request.url)
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
             insets
         }
         onBackPressedDispatcher.addCallback(this) {
-            web.evaluateJavascript("window.sealedNotes ? sealedNotes.back() : false") { handled ->
+            web.evaluateJavascript("window.examCheer ? examCheer.back() : false") { handled ->
                 when {
                     handled == "true" -> Unit
                     web.canGoBack() -> web.goBack()
@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         if (!ready) return
-        web.evaluateJavascript("window.sealedNotes && sealedNotes.resume()", null)
+        web.evaluateJavascript("window.examCheer && examCheer.resume()", null)
         showRough()
     }
 
@@ -97,7 +97,7 @@ class MainActivity : ComponentActivity() {
     private fun showRough() {
         if (!rough) return
         rough = false
-        web.evaluateJavascript("window.sealedNotes && sealedNotes.rough()", null)
+        web.evaluateJavascript("window.examCheer && examCheer.rough()", null)
     }
 
     private fun openOutside(url: Uri) {
@@ -106,7 +106,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        const val ROUGH_DAY = "com.diptej7.sealednotes.ROUGH_DAY"
+        const val ROUGH_DAY = "com.diptej7.examcheer.ROUGH_DAY"
         private const val HOST = WebViewAssetLoader.DEFAULT_DOMAIN
     }
 }

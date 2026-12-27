@@ -6,7 +6,7 @@ fun setting(name: String) = Regex("""export const $name = "([^"]*)"""").find(con
 val (webHost, webPath) = Regex("https://([^/]+)(/.*)").matchEntire(setting("WEB_ADDRESS"))?.destructured ?: error("WEB_ADDRESS must be a full https address")
 
 android {
-    namespace = "com.diptej7.sealednotes"
+    namespace = "com.diptej7.examcheer"
     compileSdk = 36
     defaultConfig {
         applicationId = setting("APP_ID")

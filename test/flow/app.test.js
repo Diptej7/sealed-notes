@@ -377,7 +377,7 @@ check("web: offers only writing, and hands sealed notes to the app", async (page
   assert.ok(!(await page.inputValue("#reply")).includes("?web"));
   await go(page, app.notes({}).replace("#", "?web#"));
   assert.match(await text(page, "#inAppTitle"), /Papa sealed 3 notes for Aarav/);
-  assert.match(await page.getAttribute("#openApp", "href"), /^intent:\/\/n\/[\w-]+#Intent;scheme=sealednotes;package=/);
+  assert.match(await page.getAttribute("#openApp", "href"), /^intent:\/\/n\/[\w-]+#Intent;scheme=examcheer;package=/);
   assert.ok(!(await text(page, "main")).includes("words"));
 });
 
@@ -389,13 +389,13 @@ const inApp = async (page, link = "") => {
     let pending = sessionStorage.getItem("started") ? "" : first;
     sessionStorage.setItem("started", "1");
     window.calls = [];
-    window.SealedNotesAndroid = {
+    window.ExamCheerAndroid = {
       get: (k) => kept[k] ?? "null", set: (k, v) => { kept[k] = v; keep(); return true; },
       remove: (k) => { delete kept[k]; keep(); }, clear: () => { Object.keys(kept).forEach((k) => delete kept[k]); keep(); },
       takeLink: () => { const l = pending; pending = ""; return l; }, share: (t) => calls.push(["share", t]), copy: (t) => calls.push(["copy", t]),
       wallpaper: () => "off", setLive: () => calls.push(["live"]), setStill: () => true,
     };
-    window.arrive = (l) => { pending = l; window.sealedNotes.resume(); };
+    window.arrive = (l) => { pending = l; window.examCheer.resume(); };
   }, link);
 };
 check("app: keeps data with Android, shows no test controls, and sets the wallpaper", async (page) => {
@@ -415,10 +415,10 @@ check("app: opens a shared message at start and while running, and Back works", 
   await page.goto(app.url);
   await agree(page);
   assert.equal(await view(page), "receive");
-  assert.equal(await page.evaluate(() => window.sealedNotes.back()), true);
+  assert.equal(await page.evaluate(() => window.examCheer.back()), true);
   assert.equal(await view(page), "home");
-  assert.equal(await page.evaluate(() => window.sealedNotes.back()), false);
-  await page.evaluate((l) => window.arrive(l), app.notes({}).replace(/^.*#n=/, "sealednotes://n/"));
+  assert.equal(await page.evaluate(() => window.examCheer.back()), false);
+  await page.evaluate((l) => window.arrive(l), app.notes({}).replace(/^.*#n=/, "examcheer://n/"));
   assert.equal(await view(page), "receive");
 });
 check("app: the Rough day button on the home screen opens a note", async (page) => {
@@ -426,7 +426,7 @@ check("app: the Rough day button on the home screen opens a note", async (page) 
   await makeBox(page, app);
   await page.evaluate((l) => window.arrive(l), app.notes({}));
   await page.click("#accept");
-  await page.evaluate(() => window.sealedNotes.rough());
+  await page.evaluate(() => window.examCheer.rough());
   assert.match(await text(page, "#roughWords"), /bad-day words/);
 });
 
