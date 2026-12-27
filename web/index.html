@@ -5,135 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Sealed Notes</title>
+<title>Sealed Notes test version</title>
+<meta name="claude:search" content="A test version of Sealed Notes, an app where a student collects short notes from friends and family that open one by one until exam morning. You can play the student and the writer, agree to the approval page, seal notes, and move the date forward to see each note open on a sample lock screen.">
 <style>
-  :root { --paper:#fcf7f0; --card:#fff; --ink:#29211f; --soft:#6b5f59; --who:#9a511c; --go:#28724f; --line:#dccfc1; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.5 system-ui, sans-serif; }
-  main { max-width:520px; margin:0 auto; padding:32px 20px 48px; }
-  h1 { font-size:27px; line-height:1.25; margin:0 0 8px; }
-  p { margin:0 0 20px; color:var(--soft); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 16px; }
-  label { display:block; font-weight:600; color:var(--who); }
-  .hint { display:block; margin:2px 0 10px; color:var(--soft); font-size:15px; }
-  textarea, input { width:100%; font:inherit; color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
-  textarea { min-height:84px; resize:vertical; }
-  :focus-visible { outline:3px solid var(--go); outline-offset:2px; }
-  .count { font-size:14px; color:var(--soft); text-align:right; margin-top:4px; }
-  .nudge { font-size:15px; margin:8px 0 0; padding:9px 12px; background:#fdf0dc; border-radius:9px; color:var(--ink); }
-  button { width:100%; font:inherit; font-weight:600; color:#fff; background:var(--go); border:0; border-radius:14px; padding:15px; cursor:pointer; }
-  button.plain { background:transparent; color:var(--go); border:1px solid var(--go); margin-top:12px; }
-  .error { color:#a02b1d; font-weight:600; }
-  [hidden] { display:none !important; }
+:root{color-scheme:light;--paper:#fff;--band:#efeafb;--ink:#231a3d;--soft:#5f5679;--night:#1d1538;--note:#fff1cc;--go:#5a37c8;--line:#d5cdea;--bad:#a3253a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--band);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:480px;margin:0 auto;min-height:100vh;background:var(--paper);padding:28px 20px 48px}
+h1{font-size:32px;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;margin:32px 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+label,legend{display:block;font-weight:700;padding:0}
+.hint{display:block;color:var(--soft);font-size:15px;margin:0 0 8px}
+input,textarea{width:100%;min-height:48px;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:88px;resize:vertical}
+.field{margin:0 0 20px}
+.count{font-size:14px;color:var(--soft);text-align:right}
+.nudge{font-size:15px;padding:9px 12px;margin-top:6px;background:var(--note);border-radius:12px}
+button{width:100%;min-height:50px;font:inherit;font-weight:700;color:#fff;background:var(--go);border:1.5px solid var(--go);border-radius:14px;padding:11px 14px;margin:0 0 10px;cursor:pointer}
+button.plain{background:#fff;color:var(--go)}
+button.small{width:auto;min-height:44px;font-size:15px;padding:6px 12px;margin:8px 6px 0 0}
+button.danger{color:var(--bad);border-color:var(--bad);background:#fff}
+:focus-visible{outline:3px solid #ff9d3c;outline-offset:2px}
+.error{color:var(--bad);font-weight:700}
+ul{list-style:none;margin:0;padding:0}
+#points li{margin:0 0 16px}#points b{display:block}#points span,#points a{color:var(--soft)}a{color:var(--go)}
+.agree{display:flex;gap:12px;align-items:center;margin:20px 0 14px;padding:14px;background:var(--band);border-radius:12px;font-weight:700}
+.agree input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--go)}
+#phone{background:var(--night);color:#fff;border-radius:30px;padding:34px 20px 28px;min-height:430px;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 18px}
+#phoneDate{font-size:15px;opacity:.85}#phoneTime{font-size:58px;line-height:1.1;font-weight:300}
+#phoneNote{background:var(--note);color:var(--ink);border-radius:20px;padding:22px 18px;margin:auto 0;width:100%;font-size:21px;line-height:1.4;overflow-wrap:anywhere}
+#phoneNote b{display:block;font-size:16px;margin-top:12px;color:#7a3b00}
+#phoneLeft{font-size:22px;font-weight:700;color:#ffd37a;margin-top:auto;padding-top:18px}#phoneMore{font-size:15px;opacity:.85}
+.test{background:var(--band);border-radius:16px;padding:14px 16px;margin:0 0 20px}
+.test input{accent-color:var(--go);padding:0;border:0;background:none}
+.note{border-top:1px solid var(--line);padding:14px 0}
+.note .words{font-size:18px;overflow-wrap:anywhere}.note .meta{font-size:15px;color:var(--soft)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--go)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+  <p id="preview" class="nudge" hidden>Private test page. Links you copy here won't open for anyone else, so use the "Test only" buttons to play both sides.</p>
+  <section id="home" hidden>
+    <h1>Notes from your people, opened one by one until exam morning</h1>
+    <p>A few people who care about you each write three short notes. They stay sealed until the right day.</p>
+    <button data-go="student">I have an exam coming up</button>
+    <button data-go="writer" class="plain">Write notes for someone</button>
+    <p id="homeError" class="error" role="alert" hidden>This link looks cut off. Ask for it to be sent again.</p>
+  </section>
+
+  <section id="terms" hidden>
+    <h1 id="termsTitle"></h1>
+    <p>Please read this. You need to agree before you go on.</p>
+    <ul id="points"></ul>
+    <label class="agree"><input type="checkbox" id="agreeBox"> I've read this and I agree</label>
+    <p id="termsError" class="error" role="alert" hidden>Tick the box first if you agree.</p>
+    <button id="agree">Continue</button>
+    <button id="decline" class="plain">Not now</button>
+  </section>
+
+  <section id="setup" hidden>
+    <h1>When is your exam?</h1>
+    <p>Any exam, anywhere.</p>
+    <form id="setupForm" novalidate>
+      <div class="field"><label for="name">Your first name or nickname</label><span class="hint">The people you ask will see this</span><input id="name" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label for="date">Exam date</label><input id="date" type="date"></div>
+      <p id="setupError" class="error" role="alert" hidden></p>
+      <button type="submit">Make my box</button>
+    </form>
+  </section>
+
+  <section id="receive" hidden>
+    <h1 id="receiveTitle"></h1>
+    <p id="receiveText"></p>
+    <button id="accept">Add them to my box</button>
+    <button id="refuse" class="plain">Not now</button>
+  </section>
+
+  <section id="box" hidden>
+    <div id="phone" aria-label="How your lock screen would look">
+      <div id="phoneDate"></div><div id="phoneTime"></div>
+      <div id="phoneNote" hidden></div>
+      <div id="phoneLeft"></div><div id="phoneMore"></div>
+    </div>
+    <div class="test"><label for="when">Test only: move the date</label><input id="when" type="range" min="0" value="0"><span id="whenText" class="hint"></span></div>
+    <p id="status" role="status"></p>
+    <button id="rough">Rough day</button>
+    <p class="hint">Opens a note someone wrote for a day like this. If it's more than a rough day, talk to someone you trust or find a free helpline at <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+
+    <h2>Ask your people</h2>
+    <p>Five is a good number. Try two classmates too: they may want their own box.</p>
+    <div class="field"><label for="ask">Message to send</label><textarea id="ask" readonly rows="6"></textarea></div>
+    <button id="copyAsk">Copy the message</button>
+    <button id="playWriter" class="plain">Test only: open it as the writer</button>
+    <button id="self" class="plain">Write notes to myself</button>
+
+    <h2 id="notesTitle">Your notes</h2>
+    <div id="notes"></div>
+
+    <details><summary>Settings</summary>
+      <div class="field"><label for="moveDate">Change the exam date</label><input id="moveDate" type="date"></div>
+      <button id="seeTerms" class="plain">Read the agreement again</button>
+      <button id="wipe" class="danger">Delete everything</button>
+    </details>
+  </section>
+
   <section id="write" hidden>
-    <h1 id="title"></h1>
-    <p>Write up to three short notes. Each one stays hidden until its moment comes.</p>
-    <form id="form" novalidate>
-      <div class="card"><label for="ordinary">For an ordinary day</label>
-        <span class="hint">Something about them that makes you smile</span>
-        <textarea id="ordinary"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
-      <div class="card"><label for="bad">For a bad day</label>
-        <span class="hint">A time you saw them get through something hard</span>
-        <textarea id="bad"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
-      <div class="card"><label for="morning">For the morning of the exam</label>
-        <span class="hint">What you'd say to them at the door</span>
-        <textarea id="morning"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
-      <div class="card"><label for="from">Your name, as they know you</label>
-        <span class="hint">Papa, Riya, Coach</span>
-        <input id="from" maxlength="30" autocomplete="off"></div>
-      <p id="error" class="error" role="alert" hidden></p>
-      <button type="submit">Seal and send back</button>
+    <h1 id="writeTitle"></h1>
+    <p>Write one, two or all three. Each stays hidden until its moment.</p>
+    <form id="writeForm" novalidate>
+      <div class="field" id="toField"><label for="to">Who is it for?</label><span class="hint">The name they go by</span><input id="to" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label for="ordinary">For an ordinary day</label><span class="hint">Something about them that makes you smile</span><textarea id="ordinary"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
+      <div class="field"><label for="bad">For a bad day</label><span class="hint">A time you saw them get through something hard</span><textarea id="bad"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
+      <div class="field"><label for="morning">For the morning of the exam</label><span class="hint">What you'd say to them at the door</span><textarea id="morning"></textarea><div class="count"></div><div class="nudge" role="status" hidden></div></div>
+      <div class="field" id="fromField"><label for="from">Your name, as they know you</label><span class="hint">Papa, Riya, Coach</span><input id="from" maxlength="30" autocomplete="off"></div>
+      <p id="writeError" class="error" role="alert" hidden></p>
+      <button type="submit">Seal the notes</button>
     </form>
   </section>
 
   <section id="done" hidden>
     <h1>Sealed</h1>
     <p id="doneText"></p>
-    <button id="share">Send it back</button>
-    <button id="copy" class="plain">Copy the link</button>
-    <p id="copied" role="status"></p>
-  </section>
-
-  <section id="open" hidden>
-    <h1 id="openTitle"></h1>
-    <p>This opens in the Sealed Notes app on Android, where it stays hidden until its day.</p>
-    <p>The app is not published yet.</p>
-  </section>
-
-  <section id="none" hidden>
-    <h1>Sealed Notes</h1>
-    <p id="noneText">Short notes from your people, opened one by one until your exam. Ask the person taking the exam to send you their link.</p>
+    <div class="field"><label for="reply">Message to send</label><textarea id="reply" readonly rows="5"></textarea></div>
+    <button id="copyReply">Copy the message</button>
+    <button id="playStudent" class="plain">Test only: open it as the student</button>
+    <button id="again" class="plain">Write some for someone else</button>
   </section>
 </main>
-<script type="module">
-import { readLink, makeNotes, newId, daysUntil, MAX_NOTE, KINDS } from "./notelink.js";
-import { addsPressure } from "./gentle.js";
-
-const $ = (id) => document.getElementById(id);
-const show = (id) => ["write", "done", "open", "none"].forEach((s) => { $(s).hidden = s !== id; });
-const base = location.href.split("#")[0];
-const noteId = newId();
-let made = "";
-
-function start() {
-  const link = readLink(location.href);
-  if (!link) {
-    if (location.hash) $("noneText").textContent = "This link looks cut off. Ask for it to be sent again.";
-    return show("none");
-  }
-  if (link.type === "notes") {
-    $("openTitle").textContent = `A sealed note for ${link.to || "you"} from ${link.from}`;
-    return show("open");
-  }
-  const left = daysUntil(link.date);
-  const when = left > 1 ? `in ${left} days` : left === 1 ? "tomorrow" : left === 0 ? "today" : null;
-  $("title").textContent = when ? `${link.to}'s exam is ${when}` : `A few words for ${link.to}`;
-  $("doneText").textContent = `Now send it to ${link.to}. They won't see your words until the right day.`;
-  show("write");
-
-  for (const kind of KINDS) {
-    const box = $(kind);
-    const [counter, nudge] = box.parentElement.querySelectorAll(".count, .nudge");
-    const update = () => {
-      const left = MAX_NOTE - Array.from(box.value.trim()).length;
-      counter.textContent = left >= 0 ? `${left} left` : `${-left} too many`;
-      nudge.hidden = !addsPressure(box.value);
-      nudge.textContent = "This might feel like pressure on the day. Could it be about them, not the result?";
-    };
-    box.addEventListener("input", update);
-    update();
-  }
-
-  $("form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const notes = Object.fromEntries(KINDS.map((k) => [k, $(k).value]));
-    const long = KINDS.find((k) => Array.from(notes[k].trim()).length > MAX_NOTE);
-    const problem = !KINDS.some((k) => notes[k].trim()) ? ["Write at least one note first.", "ordinary"]
-      : long ? [`Keep each note to ${MAX_NOTE} characters.`, long]
-      : !$("from").value.trim() ? ["Add your name so they know who it's from.", "from"] : null;
-    $("error").hidden = !problem;
-    if (problem) { $("error").textContent = problem[0]; return $(problem[1]).focus(); }
-    made = makeNotes(base, { id: noteId, to: link.to, from: $("from").value, notes });
-    show("done");
-    $("share").focus();
-  });
-
-  const message = () => `I've sealed some notes for you. Tap to add them, no peeking: ${made}`;
-  $("share").addEventListener("click", async () => {
-    if (!navigator.share) { location.href = `https://wa.me/?text=${encodeURIComponent(message())}`; return; }
-    try { await navigator.share({ text: message() }); } catch { /* closed the share sheet */ }
-  });
-  $("copy").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(message()); $("copied").textContent = "Copied. Paste it in your chat."; }
-    catch { $("copied").textContent = "Couldn't copy here. Use the button above."; }
-  });
-}
-start();
-window.addEventListener("hashchange", () => location.reload());
-</script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>

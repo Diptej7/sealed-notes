@@ -1,6 +1,6 @@
 # Business requirements: Sealed Notes MVP1
 
-Owner: Diptej · Version 0.1 · 27 December 2026 · Status: draft for review
+Owner: Diptej · Version 0.2 · 27 December 2026 · Status: Diptej is testing the flow himself before anyone else sees it
 
 ## 1. The short version
 
@@ -32,6 +32,14 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 
 **Must** means we do not launch without it. **Should** is the first thing to cut if time runs short.
 
+### Approval page
+
+| ID | Requirement | Done when | Level |
+| --- | --- | --- | --- |
+| R17 | Students and writers each see an approval page before they can do anything else. They must tick a box to agree. "Not now" goes back and saves nothing. | No screen past it can be reached without agreeing, including from a link | Must |
+| R18 | It covers: who writes the notes, no promise of marks, not a support service and where to find help, hidden but not encrypted, age 13 or older, and no link to any exam body. Writers are also told to be kind and that a sent note can't be taken back. | The wording is reviewed by a lawyer or someone qualified | Must |
+| R19 | The version agreed to is saved on the phone. If the meaning changes, everyone is asked again. It can be reread from Settings. | Changing the version shows the page again | Must |
+
 ### Setting up and asking
 
 | ID | Requirement | Done when | Level |
@@ -48,11 +56,19 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 | R5 | Each note has a specific prompt, not a blank box. | All three prompts are shown | Must |
 | R6 | The page suggests a softer angle when wording adds pressure, but never blocks it. | English only in MVP1 | Should |
 
+### Send first
+
+| ID | Requirement | Done when | Level |
+| --- | --- | --- | --- |
+| R20 | A parent or friend can write notes without being asked. They enter the student's name and send the link. | It works with no invitation and no exam date | Must |
+| R21 | A student who receives notes without having the app is led from the link to the app, the approval page and setup, and keeps the notes. | Message to sealed note takes under two minutes | Must |
+| R22 | After sealing, the writer is offered "Write some for someone else". | Shown on the final screen | Must |
+
 ### Receiving
 
 | ID | Requirement | Done when | Level |
 | --- | --- | --- | --- |
-| R7 | Tapping a reply shows who it is from and asks before adding it, without revealing the notes. | Tapping the same reply twice adds it once | Must |
+| R7 | Tapping a reply shows who it is from and asks before adding it, without revealing the notes. | Nothing is added until the student accepts. Tapping the same reply twice adds it once | Must |
 | R8 | Ordinary notes are spread evenly over the days left. Other days show only the days left. | A late reply changes future days only | Must |
 | R9 | "Rough day" opens one bad-day note, from the app or a home screen widget. If none are left, it says so kindly. | Two taps at most from the home screen | Must; widget is Should |
 | R10 | Exam-morning notes open at 5:00 on the exam date in the phone's own time. One shows on the lock screen and the rest in the app. | Correct after a restart and a time zone change | Must |
@@ -62,7 +78,7 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 
 | ID | Requirement | Done when | Level |
 | --- | --- | --- | --- |
-| R12 | The student can read any note early, hide it for good, or block a writer. | Each takes three taps or fewer | Must |
+| R12 | The student can read any note early, hide it for good, or block a writer. Blocking works per browser, so it can be got around by clearing the browser. | Each takes three taps or fewer | Must |
 | R13 | The app has terms of use and an in-app way to report a note. | Meets [Google's rules for content from other people](https://support.google.com/googleplay/android-developer/answer/9876937?hl=en) | Must |
 | R14 | Notes stay on the phone. The app has no account, ads, trackers or internet permission. | Checked in the final build | Must |
 | R15 | "Delete everything" removes all notes and settings. | Nothing is left after a restart | Must |
@@ -70,7 +86,7 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 
 ## 5. Not in MVP1
 
-Voice or photo notes, more than one exam date, gifts started by the writer, group collections, an iPhone app, payments, a server, study planning and exam-specific content. Some of these are in the [MVP2 plan](MVP2.md).
+Voice or photo notes, more than one exam date, group collections, an iPhone app, payments, a server, study planning and exam-specific content. MVP2 is [to be decided](MVP2.md).
 
 ## 6. How we decide if it worked
 
@@ -78,6 +94,7 @@ With no trackers, we use Play Console numbers and by asking people.
 
 | When | Check | Go on if | If not |
 | --- | --- | --- | --- |
+| **First** | Diptej walks through the test page as student and writer | He is happy with the flow and wording | Change it and test again |
 | **By 31 December** | 5 students each message 5 people, including 2 classmates | At least 13 of 25 send all three notes within two days, and at least 3 of 10 classmates ask for their own | Rework the ask before building more |
 | **28 February** | Installs so far | About 400 is on track | Under 150: change the message, not the features |
 | **31 March** | Installs, how many still have it, rating | 1,000 installs, 40% still have it, rating 4.2 or more | Fix the top complaint, or stop |
@@ -88,7 +105,7 @@ These limits are our own judgement, not industry figures.
 
 | Dates | Work |
 | --- | --- |
-| 27–31 Dec | Student test, Play developer account, bare wallpaper on real phones |
+| 27–31 Dec | Own test, then student test, Play developer account, bare wallpaper on real phones |
 | 1–6 Jan | Working app: setup, adding replies, schedule, wallpaper |
 | 7–23 Jan | Submit on 7 January; closed test with 15 or more testers, running by 9 January |
 | 23–30 Jan | Google review |
@@ -104,15 +121,18 @@ Google requires new personal accounts to have [12 testers opted in for 14 days i
 | --- | --- |
 | Nobody replies, or asking feels awkward | Test first; specific prompts; notes to yourself |
 | Notes add pressure. Childline says many young people feel [most exam pressure comes from family](https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/help-your-child-beat-exam-stress/) | Gentle prompts, read early, hide, block |
-| Someone sends a cruel note | Sender shown before adding; block and report |
+| Someone sends a cruel or unwanted note, which is easier now that anyone can send first | Nothing is added until the student accepts; block and report |
 | Lock screen behaves differently by brand | Test in the first week; still-image fallback |
-| Long links break in some chat apps | A typical English reply is about 390 characters, the longest possible about 2,700. Test by hand in WhatsApp, Telegram and SMS |
+| Long links break in some chat apps | A typical English reply is about 420 characters, the longest possible about 2,730. Test by hand in WhatsApp, Telegram and SMS |
 | Someone else reads the link | It is hidden, not encrypted. Say so plainly in the app |
-| Users leave after the exam | Expected. MVP2 deals with what happens next |
+| Users leave after the exam | Expected. What happens next is an MVP2 question |
+| Send first adds work to a tight January | It reuses the same screens. If the date is at risk, launch without R21's automatic handover and let students tap the link again |
 
 ## 9. Open decisions
 
 1. Which test phones can you borrow, and which 5 students can you ask?
 2. Is 12 hours a week realistic in January?
 3. What is the final name? Our Play search found no app called exactly "Sealed Notes", but trademarks have not been checked. [Gullak](https://play.google.com/store/apps/details?id=com.sanket0x.gullak) calls itself a "sealed note jar".
-4. Where will the web page live? It needs a public address. For replies to open straight in the app, we must control the root of that address.
+4. Where will the web page live? It needs a public address. GitHub Pages is free only if the repo is public. For replies to open straight in the app, we must control the root of that address.
+5. Which email address should reports of bad notes go to? R13 cannot be finished without one.
+6. Who will review the approval page wording? It is a draft and has had no legal review.

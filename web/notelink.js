@@ -7,6 +7,7 @@ export const MAX_NOTE = 140;
 export const MAX_NAME = 30;
 export const KINDS = ["ordinary", "bad", "morning"];
 
+const isId = (value) => typeof value === "string" && /^[a-z0-9]{8,32}$/.test(value);
 const count = (s) => Array.from(s).length;
 
 // Plain text only: no control characters, no direction overrides, single spaces.
@@ -54,9 +55,12 @@ export function makeInvite(base, { name, date }) {
 }
 
 // Writer -> student
-export function makeNotes(base, { id, to, from, notes }) {
-  const payload = { v: VERSION, id, to: clean(to, MAX_NAME), from: clean(from, MAX_NAME) };
-  if (!/^[a-z0-9]{8,32}$/.test(id || "")) throw new Error("id is required");
+// `writer` is a random ID kept in the writer's browser, so a student can block them.
+export function makeNotes(base, { id, writer, to, from, notes }) {
+  const payload = { v: VERSION, id, w: writer, to: clean(to, MAX_NAME), from: clean(from, MAX_NAME) };
+  if (!isId(id)) throw new Error("id is required");
+  if (!isId(writer)) throw new Error("writer id is required");
+  if (!payload.to) throw new Error("student name is required");
   if (!payload.from) throw new Error("writer name is required");
   let any = false;
   for (const kind of KINDS) {
@@ -83,13 +87,13 @@ export function readLink(link) {
   if (key === "a") return to && isDate(obj.d) ? { type: "invite", to, date: obj.d } : null;
 
   const from = clean(obj.from, MAX_NAME);
-  if (!from || typeof obj.id !== "string" || !/^[a-z0-9]{8,32}$/.test(obj.id)) return null;
+  if (!to || !from || !isId(obj.id) || !isId(obj.w)) return null;
   const notes = {};
   for (const kind of KINDS) {
     const text = clean(obj[kind], MAX_NOTE);
     if (text) notes[kind] = text;
   }
-  return Object.keys(notes).length ? { type: "notes", id: obj.id, to, from, notes } : null;
+  return Object.keys(notes).length ? { type: "notes", id: obj.id, writer: obj.w, to, from, notes } : null;
 }
 
 export function newId() {

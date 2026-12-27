@@ -10,10 +10,12 @@ A student asks a few people they trust for three short notes: one for an ordinar
 
 | Part | Status |
 | --- | --- |
-| Link format that carries the notes | Works, 9 automated tests |
-| Web page where people write their notes | Works in desktop Chrome at phone size; not tried on a real phone |
+| Link format, and the rules for which note opens when | Works, 21 automated tests |
+| Test version of the whole flow, in a web page | Works in desktop Chrome at phone size; not tried on a real phone |
+| Approval page | Works; the wording has had no legal review |
+| Reporting a bad note | Not started: needs a contact email |
 | Android app and lock screen wallpaper | Not started |
-| Hosting for the web page | Not set up |
+| Public hosting for the web page | Not set up, so links only work on your own computer |
 
 ## Try it
 
@@ -25,30 +27,34 @@ npm run web                               # serve the page on http://localhost:8
 npm run invite -- "Aarav" 2027-04-02      # in a second terminal: make an invitation link
 ```
 
-Open the link that the last command prints, write some notes and copy the result.
+Open http://localhost:8080 to play both sides: the student and the writer. The buttons marked "Test only" pass notes across without sending anything, and the slider moves the date so you can watch notes open. The last command is only needed to try the writer's side alone.
 
 ## How it works
 
-1. The student enters a name and exam date in the app and shares an invitation link.
-2. Each person opens the link in a browser, with no app or account, and writes up to three notes.
-3. The page packs the notes into a new link, which they send back in the same chat.
-4. The student taps it. The app stores the notes and shows each one on its day.
+1. Everyone agrees to the approval page first.
+2. The student enters a name and exam date in the app and shares an invitation link.
+3. Each person opens the link in a browser, with no app or account, and writes up to three notes.
+4. The page packs the notes into a new link, which they send back in the same chat.
+5. The student taps it and accepts. The app stores the notes and shows each one on its day.
+
+A parent or friend can also start at step 3 without being asked.
 
 There is no server, account or database. The notes are inside the link itself, after the `#`, which browsers do not send to the web host. They are hidden from a casual look but **not encrypted**: see [docs/link-format.md](docs/link-format.md).
 
 ## What is here
 
 ```
-web/        the page people write on, plus the link code it shares with the tests
-test/       tests for the link format and the wording check
+web/        the test version: app.js (screens), box.js (which note opens when),
+            notelink.js (links), terms.js (approval page), gentle.js (wording check)
+test/       tests for the links, the schedule and the wording check
 scripts/    makes an invitation link by hand until the app exists
-docs/       BRD, MVP2 plan and link format
+docs/       BRD, MVP2 placeholder and link format
 ```
 
 ## Read next
 
 - [Business requirements (BRD)](docs/BRD.md): what MVP1 must do, and how we decide if it worked
-- [MVP2 plan](docs/MVP2.md): what comes next, and what must be true first
+- [MVP2](docs/MVP2.md): to be decided
 - [Link format](docs/link-format.md): the contract between the web page and the app
 
 ## Rules we keep
