@@ -1,6 +1,6 @@
 # Business requirements: Sealed Notes MVP1
 
-Owner: Diptej · Version 0.3 · 27 December 2026 · Status: Diptej is testing the flow himself before anyone else sees it
+Owner: Diptej · Version 1.0 · 27 December 2026 · Status: built; Diptej is testing it before anyone else sees it
 
 ## 1. The short version
 
@@ -77,7 +77,7 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 | ID | Requirement | Done when | Level |
 | --- | --- | --- | --- |
 | R7 | Tapping a reply shows who it is from and asks before adding it, without revealing the notes. | Nothing is added until the student accepts, and they can read the notes first. A name already in the box from a different sender is pointed out. Tapping the same reply twice adds it once | Must |
-| R8 | Ordinary notes are spread evenly over the days left. Nothing opens the moment it is added: the first opens the next day, unless the exam is tomorrow. Other days show only the days left. | A late reply changes future days only | Must |
+| R8 | Ordinary notes are spread evenly over the days left. Nothing opens the moment it is added: the first opens the next day, unless the exam is tomorrow. On quiet days an opened note comes back every third day; otherwise the screen shows the days left. | A late reply changes future days only | Must |
 | R9 | "Rough day" opens one bad-day note, from the app or a home screen widget. It never appears on the lock screen. A helpline is always shown beside it, including when no notes are left. | Two taps at most from the home screen | Must; widget is Should |
 | R10 | From the evening before, the student chooses which exam-morning note goes on the lock screen, seeing who wrote each one. It appears at 5:00 on the exam date in the phone's own time. If they choose nothing, the lock screen shows who wrote, never the words. | Correct after a restart and a time zone change | Must |
 | R11 | The lock screen updates by itself. Where live wallpaper is not supported, a still image is used and the student is warned first. | Tested on Xiaomi, Samsung and one of Oppo, Vivo or Realme | Must |
@@ -95,7 +95,7 @@ This is early evidence: about 10 Reddit threads read closely, and Play Store lis
 
 ## 5. Not in MVP1
 
-Voice or photo notes, more than one exam date, group collections, an iPhone app, payments, a server, study planning and exam-specific content. MVP2 is [to be decided](MVP2.md).
+Voice or photo notes, more than one exam date (students can move the date to the next paper), group collections, an iPhone app, payments, a server, study planning and exam-specific content. MVP2 is [to be decided](MVP2.md).
 
 ## 6. How we decide if it worked
 
@@ -145,6 +145,4 @@ Google requires new personal accounts to have [12 testers opted in for 14 days i
 4. Where will the web page live? It needs a public address. GitHub Pages is free only if the repo is public. For replies to open straight in the app, we must control the root of that address.
 5. Which email address should reports of bad notes go to? R13 cannot be finished without one.
 6. Who will review the approval page wording? It is a draft and has had no legal review.
-7. How do we fill quiet days? Five people's notes open on only about 6 of 91 days.
-8. Do we need more than one exam date in MVP1? One date suits JEE, but not GCSEs or school boards.
-9. Where do the first 400 or so students come from? Sharing alone is unlikely to reach 1,000.
+7. Where do the first 400 or so students come from? Sharing alone is unlikely to reach 1,000.
