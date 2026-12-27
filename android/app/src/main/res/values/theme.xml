@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night">#1D1538</color>
+    <color name="paper">#FFF1CC</color>
+    <color name="go">#5A37C8</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/go</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

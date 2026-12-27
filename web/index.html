@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Sealed Notes test version</title>
-<meta name="claude:search" content="A test version of Sealed Notes, an app where a student collects short notes from friends and family that open one by one until exam morning. You can play the student and the writer, agree to the approval page, seal notes, and move the date forward to see each note open on a sample lock screen.">
+<title>Sealed Notes</title>
+<meta name="claude:search" content="Sealed Notes, where friends and family write short notes for a student that open one by one until exam morning. In the test version you can play the student and the writer, seal notes, and move the date forward to see each note open on a sample lock screen.">
 <style>
 :root{color-scheme:light;--paper:#fff;--band:#efeafb;--ink:#231a3d;--soft:#5f5679;--night:#1d1538;--note:#fff1cc;--go:#5a37c8;--line:#8a7eb0;--bad:#a3253a}
 *{box-sizing:border-box;min-width:0}
@@ -40,6 +40,7 @@ ul{list-style:none;margin:0;padding:0}
 #phoneNote{background:var(--note);color:var(--ink);border-radius:20px;padding:22px 18px;margin:auto 0;width:100%;font-size:1.3125rem;line-height:1.4;overflow-wrap:anywhere}
 #phoneNote b{display:block;font-size:1rem;margin-top:12px;color:#7a3b00}
 #phoneLeft{font-size:1.375rem;font-weight:700;color:#ffd37a;margin-top:auto;padding-top:18px}#phoneMore{font-size:0.9375rem;opacity:.85}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.tabs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .test{background:var(--band);border-radius:16px;padding:14px 16px;margin:0 0 20px}
 .test input{accent-color:var(--go);padding:0;border:0;background:none}
 .panel{background:var(--note);border-radius:16px;padding:16px;margin:0 0 20px}.panel h2{margin-top:0}.panel p{color:var(--ink)}.panel .words{font-size:1.25rem;overflow-wrap:anywhere;margin-bottom:8px}.row{border-top:1px solid #d9c48f;padding:10px 0}
@@ -56,7 +57,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
   <section id="home" hidden>
     <h1>Notes from your people, opened one by one until exam morning</h1>
     <p>A few people who care about you each write three short notes. They stay sealed until the right day.</p>
-    <button data-go="student">I have an exam coming up</button>
+    <button data-go="student" id="goStudent">I have an exam coming up</button>
     <button data-go="writer" class="plain">Write notes for someone</button>
     <p id="homeError" class="error" role="alert" hidden>This link looks cut off. Ask for it to be sent again.</p>
   </section>
@@ -80,7 +81,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
       <div class="field"><label for="name">Your first name or nickname</label><span class="hint">The people you ask will see this</span><input id="name" dir="auto" maxlength="30" autocomplete="off"></div>
       <div class="field"><label for="date">Exam date</label><input id="date" type="date"></div>
       <p id="setupError" class="error" role="alert" hidden></p>
-      <button type="submit">Make my box</button>
+      <button type="submit">Start</button>
     </form>
   </section>
 
@@ -89,7 +90,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <p id="receiveText"></p>
     <p id="receiveWarn" class="panel" hidden></p>
     <div id="receiveWords" class="panel" hidden></div>
-    <button id="accept">Add them to my box</button>
+    <button id="accept">Add them to my notes</button>
     <button id="readFirst" class="plain">Read them first</button>
     <button id="refuse" class="plain">Not now</button>
   </section>
@@ -100,14 +101,28 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <button id="byeBack" class="plain">Go back</button>
   </section>
 
+  <section id="inApp" hidden>
+    <h1 id="inAppTitle"></h1>
+    <p>These open in the Sealed Notes app on Android, where each one stays hidden until its day.</p>
+    <a id="openApp" class="btn">Open in the app</a>
+    <p>Don't have it yet? Install it, then come back to this message and tap the link again. You can also share the message to the app.</p>
+  </section>
+
   <section id="box" hidden>
-    <h1>Your box</h1>
+    <h1>My notes</h1>
+    <div class="test testOnly"><label for="when">Test only: move the date</label><input id="when" type="range" min="0" value="0"><span id="whenText" class="hint"></span></div>
+    <div class="tabs testOnly" role="group" aria-label="Choose what to look at"><button id="tabLock" class="plain" aria-pressed="false">Lock screen</button><button id="tabApp" class="plain" aria-pressed="true">Inside the app</button></div>
+    <div id="lockTab" hidden>
+    <p class="hint">A drawing of the phone's lock screen. In the real app this is your wallpaper.</p>
     <div id="phone" aria-label="How your lock screen would look">
       <div id="phoneDate"></div><div id="phoneTime"></div>
       <div id="phoneNote" dir="auto" hidden></div>
       <div id="phoneLeft"></div><div id="phoneMore"></div>
     </div>
-    <div class="test"><label for="when">Test only: move the date</label><input id="when" type="range" min="0" value="0"><span id="whenText" class="hint"></span></div>
+    </div>
+    <div id="appTab">
+    <p id="summary"></p>
+    <div id="wallpaper" class="panel appOnly"><h2>Put it on your lock screen</h2><p id="wallpaperText"></p><button id="setLive">Set the wallpaper</button><button id="setStill" class="plain">My lock screen didn't change</button></div>
     <p id="status" role="status"></p>
     <div id="morningPanel" class="panel" hidden><h2 id="morningTitle"></h2><p>Pick who you want on your lock screen for the exam. Read it first if you'd rather know.</p><div id="morningList"></div></div>
     <button id="rough">Rough day</button>
@@ -115,12 +130,18 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <p class="hint">Opens a note someone wrote for a day like this. It stays off your lock screen.</p>
 
     <h2>Ask your people</h2>
-    <p>Five is a good number. Try two classmates too: they may want their own box.</p>
+    <p>Five is a good number. Try two classmates too: they may want their own.</p>
     <div class="field"><label for="ask">Message to send</label><textarea id="ask" readonly rows="6"></textarea></div>
     <a id="waAsk" class="btn" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button id="shareAsk" class="plain appOnly">Send another way</button>
     <button id="copyAsk" class="plain">Copy the message</button>
-    <button id="playWriter" class="plain">Test only: open it as the writer</button>
+    <button id="playWriter" class="plain testOnly">Test only: open it as the writer</button>
     <button id="self" class="plain">Write notes to myself</button>
+
+    <h2>Got a reply?</h2>
+    <form id="pasteForm" novalidate><div class="field"><label for="paste">Paste the message here</label><span class="hint">Tapping the link in the message works too</span><textarea id="paste" rows="3"></textarea></div>
+    <p id="pasteError" class="error" role="alert" hidden></p>
+    <button type="submit" class="plain">Open it</button></form>
 
     <h2 id="notesTitle">Your notes</h2>
     <div id="notes"></div>
@@ -131,6 +152,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
       <button id="seeTerms" class="plain">Read the agreement again</button>
       <button id="wipe" class="danger">Delete everything</button>
     </details>
+    </div>
   </section>
 
   <section id="write" hidden>
@@ -144,7 +166,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
       <div class="field" id="fromField"><label for="from">Your name, as they know you</label><span class="hint">Papa, Riya, Coach</span><input id="from" dir="auto" maxlength="30" autocomplete="off"></div>
       <p id="writeError" class="error" role="alert" hidden></p>
       <button type="submit">Seal the notes</button>
-      <button type="button" id="writeBack" class="plain" hidden>Back to my box</button>
+      <button type="button" id="writeBack" class="plain" hidden>Back to my notes</button>
     </form>
   </section>
 
@@ -153,8 +175,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
     <p id="doneText"></p>
     <div class="field"><label for="reply">Message to send</label><textarea id="reply" readonly rows="5"></textarea></div>
     <a id="waReply" class="btn" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button id="shareReply" class="plain appOnly">Send another way</button>
     <button id="copyReply" class="plain">Copy the message</button>
-    <button id="playStudent" class="plain">Test only: open it as the student</button>
+    <button id="playStudent" class="plain testOnly">Test only: open it as the student</button>
     <button id="more" class="plain">Add more notes for the same person</button>
     <button id="again" class="plain">Write some for someone else</button>
     <button id="forget" class="danger">Remove this from my phone</button>

@@ -1,20 +1,35 @@
-// Test version of the whole MVP1 flow in one page: student, writer and lock screen.
-// The writer screens are meant to ship. The student screens stand in for the Android app.
+// All the screens, for three places:
+//   app   inside the Android app, which passes itself in as window.SealedNotesAndroid
+//   web   the public page where people write notes
+//   test  on your own computer or in a claude.ai preview: both sides, with a date slider
+// Add ?web to a local address to see the public page.
 
 import { readLink, makeInvite, makeNotes, newId, clean, isDate, MAX_NOTE, KINDS } from "./notelink.js";
 import * as Box from "./box.js";
 import { TERMS, TERMS_VERSION } from "./terms.js";
 import { addsPressure } from "./gentle.js";
-import { REPORT_EMAIL } from "./config.js";
+import { REPORT_EMAIL, WEB_ADDRESS, APP_ID } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
-const VIEWS = ["home", "terms", "setup", "receive", "bye", "box", "write", "done"];
-const base = location.href.split("#")[0];
+const VIEWS = ["home", "terms", "setup", "receive", "bye", "inApp", "box", "write", "done"];
+const native = window.SealedNotesAndroid || null;
+const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !location.search.includes("web");
+const MODE = native ? "app" : local || window !== window.top ? "test" : "web";
+const base = native ? WEB_ADDRESS || "https://sealed-notes.invalid/" : location.href.split(/[?#]/)[0];
+document.querySelectorAll(".testOnly").forEach((e) => { e.hidden = MODE !== "test"; });
+document.querySelectorAll(".appOnly").forEach((e) => { e.hidden = MODE !== "app"; });
+$("goStudent").hidden = MODE === "web";
 
-// Browser storage can be missing or full, so everything also works from memory.
+// In the app, Android keeps the data so the wallpaper can read it. In a browser, storage can be
+// missing or full, so everything also works from memory.
 const memory = {};
 let storageWorks = true;
-const store = {
+const store = native ? {
+  get(key) { try { return JSON.parse(native.get(key)); } catch { return null; } },
+  set(key, value) { return native.set(key, JSON.stringify(value)); },
+  remove(key) { native.remove(key); },
+  clear() { native.clear(); },
+} : {
   get(key) {
     if (storageWorks) try { const v = localStorage.getItem(`sn.${key}`); return v === null ? null : JSON.parse(v); } catch { /* fall through */ }
     return memory[key] ?? null;
@@ -37,7 +52,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const list = (names) => new Intl.ListFormat("en").format(names);
 const make = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e; };
 
-let offset = Number(store.get("offset")) || 0;            // the test slider, in days
+let offset = MODE === "test" ? Number(store.get("offset")) || 0 : 0; // the test slider, in days
 const today = () => Box.addDays(realToday(), offset);
 let box = Box.loadBox(store.get("box"));
 let invite = null;    // the invitation a writer is answering
@@ -68,7 +83,7 @@ function update(change) {
   const saved = Box.loadBox(store.get("box"));
   if (!saved) { box = null; home(); return false; }
   box = change(saved);
-  if (!store.set("box", box)) say("This browser can't save your box, so it will be gone when you close the page.");
+  if (!store.set("box", box)) say("This can't be saved here, so it will be gone when you close the page.");
   return true;
 }
 window.addEventListener("storage", (e) => {
@@ -80,7 +95,7 @@ window.addEventListener("storage", (e) => {
 async function copy(field, button) {
   const old = button.textContent;
   let text = "Copied";
-  try { await navigator.clipboard.writeText($(field).value); }
+  try { if (native) native.copy($(field).value); else await navigator.clipboard.writeText($(field).value); }
   catch { $(field).focus(); $(field).select(); text = "Press and hold the text to copy"; }
   button.textContent = text;
   announce(text);
@@ -123,7 +138,7 @@ function showTerms(role, next, mustAgree, why = "") {
     return li;
   }));
   $("agreeBox").checked = !mustAgree;
-  $("agree").textContent = mustAgree ? "Continue" : "Back to my box";
+  $("agree").textContent = mustAgree ? "Continue" : "Back to my notes";
   $("decline").hidden = !mustAgree;
   $("termsError").hidden = true;
   afterTerms = next;
@@ -151,7 +166,7 @@ function bye(title, text, back) {
 // ---- Student ----
 function home() {
   $("homeError").hidden = true;
-  if (box) withApproval("student", showBox, "The agreement has changed since you last read it."); else show("home");
+  if (box && MODE !== "web") withApproval("student", showBox, "The agreement has changed since you last read it."); else show("home");
 }
 function startStudent() {
   withApproval("student", () => {
@@ -169,7 +184,7 @@ $("setupForm").onsubmit = (e) => {
   if (!isDate(date) || date <= today()) return fail("setupError", "Choose a date after today.", "date");
   box = Box.newBox({ name, date });
   $("setupForm").reset();
-  say(store.set("box", box) ? "Your box is ready. Now ask your people." : "This browser can't save your box, so it will be gone when you close the page.");
+  say(store.set("box", box) ? "You're set. Now ask your people." : "This can't be saved here, so it will be gone when you close the page.");
   if (incoming) addIncoming();
   showBox();
 };
@@ -209,24 +224,38 @@ function addIncoming() {
   const next = Box.nextOrdinary(box, today());
   const when = next ? ` Your next one opens ${next === Box.addDays(today(), 1) ? "tomorrow" : `on ${nice(next, { weekday: "long", day: "numeric", month: "long" })}`}.` : "";
   say({
-    added: `Sealed. ${reply.from === "You" ? "Your notes are" : `${reply.from}'s notes are`} in your box.${when}`,
+    added: `Sealed. ${reply.from === "You" ? "Your notes are" : `${reply.from}'s notes are`} safely in.${when}`,
     duplicate: "You already added these notes.",
     blocked: "You blocked this sender, so nothing was added.",
-    full: "Your box is full, so nothing was added.",
+    full: "You have as many notes as the app can hold, so nothing was added.",
   }[result]);
 }
 
-function showBox() { $("roughPanel").hidden = true; drawBox(); show("box"); }
+function showBox() { $("roughPanel").hidden = true; drawBox(); tab("app"); show("box"); }
+function tab(name) {
+  $("lockTab").hidden = name !== "lock";
+  $("appTab").hidden = name !== "app";
+  $("tabLock").setAttribute("aria-pressed", name === "lock");
+  $("tabApp").setAttribute("aria-pressed", name === "app");
+}
+$("tabLock").onclick = () => tab("lock");
+$("tabApp").onclick = () => tab("app");
 function drawBox() {
   const now = today(), screen = Box.lockScreen(box, now);
   drawnFor = now;
   $("phoneDate").textContent = nice(now, { weekday: "long", day: "numeric", month: "long" });
   $("phoneTime").textContent = `${new Date().getHours()}:${pad(new Date().getMinutes())}`;
   $("phoneNote").hidden = !screen.note && !screen.waiting.length;
-  if (screen.note) $("phoneNote").replaceChildren(screen.note.text, make("b", { textContent: screen.note.from }));
+  if (screen.note) $("phoneNote").replaceChildren(screen.note.text, make("b", { textContent: screen.again ? `${screen.note.from}, again` : screen.note.from }));
   else $("phoneNote").replaceChildren(`Waiting for you: a note from ${list(screen.waiting)}`);
   $("phoneLeft").textContent = screen.left > 0 ? `${plural(screen.left, "day")} left` : screen.left === 0 ? "Today" : "That day is behind you";
-  $("phoneMore").textContent = screen.more ? `${screen.more} more in the app` : screen.left < 0 ? "Another paper? Change the date in Settings." : "";
+  $("phoneMore").textContent = screen.more ? `${screen.more} more in the app` : screen.choose ? "Open Sealed Notes to choose tomorrow's note" : "";
+  const next = Box.nextOrdinary(box, now);
+  $("summary").textContent = [
+    screen.left > 0 ? `${plural(screen.left, "day")} left.` : screen.left === 0 ? "Today's the day." : "That day is behind you. Another paper? Change the date in Settings.",
+    screen.left > 0 && next ? `Your next note opens ${next === Box.addDays(now, 1) ? "tomorrow" : `on ${nice(next, { weekday: "long", day: "numeric", month: "long" })}`}.` : "",
+  ].join(" ").trim();
+  drawWallpaper();
 
   $("when").max = Math.max(1, Box.daysBetween(realToday(), box.date) + 1);
   $("when").value = offset;
@@ -239,6 +268,32 @@ function drawBox() {
   drawMorning(screen.left);
   drawNotes();
 }
+// The Android wallpaper: "live" redraws itself, "still" is a picture for phones that refuse live ones.
+function drawWallpaper() {
+  if (!native) return;
+  const state = native.wallpaper();
+  $("wallpaperText").textContent = {
+    live: "Your wallpaper is on. If you only see it on the home screen, use the second button.",
+    still: "Your lock screen picture is on. It updates by itself each day.",
+    off: "Choose \"Lock screen\" or \"Home and lock screens\" when your phone asks.",
+  }[state];
+  $("setLive").textContent = state === "live" ? "Set it again" : "Set the wallpaper";
+}
+$("setLive").onclick = () => native.setLive();
+sure($("setStill"), "This replaces your lock screen picture, and some phones reset the clock style. Tap again to go on", () => {
+  say(native.setStill() ? "Done. Lock your phone to see it." : "This phone didn't allow it.");
+  drawWallpaper();
+});
+$("shareAsk").onclick = () => native.share($("ask").value);
+$("shareReply").onclick = () => native.share($("reply").value);
+$("pasteForm").onsubmit = (e) => {
+  e.preventDefault();
+  const link = findLink($("paste").value);
+  if (link?.type !== "notes") return fail("pasteError", "There's no complete note link in that. Copy the whole message and try again.", "paste");
+  $("pasteForm").reset();
+  showReceive(link);
+};
+$("pasteForm").oninput = () => fail("pasteError", "");
 const whatsapp = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;
 
 // From the evening before, the student chooses which note greets them.
@@ -404,16 +459,38 @@ document.querySelectorAll("[data-go]").forEach((b) => {
 });
 
 // Inside a claude.ai preview the page has no public address, so copied links go nowhere.
-$("preview").hidden = window === window.top;
+$("preview").hidden = MODE !== "test" || window === window.top;
 
 // ---- Opening a link ----
-function open() {
-  invite = null; toSelf = false;
-  const link = readLink(location.href);
-  if (link?.type === "invite") { invite = link; return startWriter(); }
-  if (link?.type === "notes") return showReceive(link);
-  home();
-  if (/^#[an]=/.test(location.hash)) { $("homeError").hidden = false; say("That link looks cut off. Ask for it to be sent again."); }
+// Finds a link in whatever was shared or pasted: the whole message, or just the link.
+function findLink(text) {
+  const [, key, body] = /(?:#|sealednotes:\/\/)([an])[=/]([A-Za-z0-9_-]+)/.exec(text) || [];
+  return key ? readLink(`#${key}=${body}`) : null;
 }
-window.addEventListener("hashchange", open);
-open();
+function open(text) {
+  invite = null; toSelf = false;
+  const link = findLink(text);
+  if (link?.type === "invite") { invite = link; return startWriter(); }
+  if (link?.type === "notes") return MODE === "web" ? showInApp(link, text) : showReceive(link);
+  home();
+  if (/#[an]=|sealednotes:/.test(text)) { $("homeError").hidden = false; say("That link looks cut off. Ask for it to be sent again."); }
+}
+function showInApp(link, text) {
+  $("inAppTitle").textContent = `${link.from} sealed ${plural(Object.keys(link.notes).length, "note")} for ${link.to}`;
+  const store = `https://play.google.com/store/apps/details?id=${APP_ID}`;
+  $("openApp").href = `intent://n/${text.split("#n=")[1]}#Intent;scheme=sealednotes;package=${APP_ID};S.browser_fallback_url=${encodeURIComponent(store)};end`;
+  show("inApp");
+}
+
+if (native) {
+  // Called by MainActivity.kt.
+  window.sealedNotes = {
+    resume() { const text = native.takeLink(); if (text) open(text); else if (box && !$("box").hidden) drawBox(); },
+    rough() { if (box) { home(); if (!$("box").hidden) $("rough").click(); } },
+    back() { if (!$("box").hidden || !$("home").hidden) return false; invite = incoming = null; toSelf = false; home(); return true; },
+  };
+  open(native.takeLink());
+} else {
+  window.addEventListener("hashchange", () => open(location.href));
+  open(location.href);
+}

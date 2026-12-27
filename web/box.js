@@ -77,18 +77,27 @@ export function isOpen(note, box, today) {
 
 // What the lock screen shows. Bad-day notes never appear here, because others can see the phone.
 // On exam day with nothing chosen it shows who wrote, not what they wrote.
+// android/.../NoteRules.kt repeats this function. shared/lockscreen-cases.json keeps them equal.
+export const RETURN_EVERY = 3; // on quiet days, an opened note comes back every third day
 export function lockScreen(box, today) {
   const left = daysBetween(today, box.date);
-  const none = { left, note: null, more: 0, waiting: [] };
+  const none = { left, note: null, more: 0, waiting: [], again: false, choose: false };
   if (left < 0) return none;
   const shown = box.notes.filter((n) => !n.hidden);
   if (left === 0) {
     const morning = shown.filter((n) => n.kind === "morning");
     const note = morning.find((n) => n.key === box.morningKey) || null;
-    return { left, note, more: note ? morning.length - 1 : 0, waiting: note ? [] : [...new Set(morning.map((n) => n.from))] };
+    return { ...none, note, more: note ? morning.length - 1 : 0, waiting: note ? [] : [...new Set(morning.map((n) => n.from))] };
   }
-  const todays = shown.filter((n) => n.kind === "ordinary" && n.day === today);
-  return { ...none, note: todays[0] || null, more: Math.max(0, todays.length - 1) };
+  const choose = left === 1 && shown.some((n) => n.kind === "morning") && !shown.some((n) => n.key === box.morningKey);
+  const ordinary = shown.filter((n) => n.kind === "ordinary" && n.day);
+  const todays = ordinary.filter((n) => n.day === today);
+  if (todays.length) return { ...none, choose, note: todays[0], more: todays.length - 1 };
+  const opened = ordinary.filter((n) => n.day < today).sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0));
+  if (!opened.length) return { ...none, choose };
+  const quiet = daysBetween(opened[opened.length - 1].day, today);
+  if (quiet % RETURN_EVERY) return { ...none, choose };
+  return { ...none, choose, note: opened[(quiet / RETURN_EVERY - 1) % opened.length], again: true };
 }
 
 export function nextOrdinary(box, today) {

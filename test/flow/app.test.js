@@ -18,6 +18,13 @@ const text = async (page, target) => {
   return page.locator(target).innerText();
 };
 const SMALL = [360, 640];
+// What the drawn lock screen says about notes, or null when it shows none.
+const lock = async (page) => {
+  await page.click("#tabLock");
+  const words = (await page.isVisible("#phoneNote")) ? await page.locator("#phoneNote").innerText() : null;
+  await page.click("#tabApp");
+  return words;
+};
 
 // ---- Approval ----
 check("approval: nobody gets past without ticking the box", async (page) => {
@@ -60,7 +67,7 @@ check("exam morning: an unchosen note shows who wrote, never the words", async (
   await receive(page, app.notes({ from: "Someone", morning: "unkind words" }));
   await receive(page, app.notes({ from: "Mum", writer: "writer002", id: "reply0002", morning: "dinner at eight" }));
   await moveTo(page, 14);
-  assert.match(await text(page, "#phoneNote"), /Waiting for you: a note from Someone and Mum/);
+  assert.match(await lock(page), /Waiting for you: a note from Someone and Mum/);
   assert.ok(!(await text(page, "main")).includes("unkind"));
 });
 check("exam morning: the student chooses from the evening before", async (page) => {
@@ -72,7 +79,7 @@ check("exam morning: the student chooses from the evening before", async (page) 
   await moveTo(page, 13);
   await page.click('[aria-label="Use this one, morning note from Mum"]');
   await moveTo(page, 14);
-  assert.match(await text(page, "#phoneNote"), /dinner at eight/);
+  assert.match(await lock(page), /dinner at eight/);
   assert.ok(!(await text(page, "main")).includes("unkind"));
 });
 
@@ -140,7 +147,7 @@ check("block: says who else on the same phone it removes, and can be undone", as
   await page.click("summary");
   await page.click("text=Unblock");
   await receive(page, app.notes({ id: "reply0003" }));
-  assert.match(await text(page, "#status"), /in your box/);
+  assert.match(await text(page, "#status"), /safely in/);
 });
 check("delete: clears everything, in other tabs too, and the link isn't offered again", async (page) => {
   await makeBox(page, app);
@@ -159,10 +166,10 @@ check("delete: clears everything, in other tabs too, and the link isn't offered 
 check("sealed: nothing opens at the moment it is added", async (page) => {
   await makeBox(page, app);
   await receive(page, app.notes({}));
-  assert.ok(!(await page.isVisible("#phoneNote")));
+  assert.equal(await lock(page), null);
   assert.match(await text(page, "#status"), /next one opens tomorrow/);
   await moveTo(page, 1);
-  assert.match(await text(page, "#phoneNote"), /ordinary words/);
+  assert.match(await lock(page), /ordinary words/);
 });
 check("sealed: reading early and hiding each need a second tap", async (page) => {
   await makeBox(page, app);
@@ -182,7 +189,7 @@ check("rough day: the note and a helpline are on screen on a small phone, and of
     assert.match(await text(page, "#roughWords"), words);
     const box = await page.locator("#roughPanel a").boundingBox();
     assert.ok(box.y >= 0 && box.y + box.height <= 640, `helpline at ${box.y}`);
-    assert.ok(!(await page.isVisible("#phoneNote")));
+    assert.equal(await lock(page), null);
   }
 }, SMALL);
 
@@ -272,7 +279,7 @@ check("bad data: code inside a note is shown as plain text", async (page) => {
   await makeBox(page, app);
   await receive(page, app.notes({ from: "<b>P</b>", ordinary: "<img src=x onerror=alert(1)>" }));
   await moveTo(page, 1);
-  assert.match(await text(page, "#phoneNote"), /<img src=x/);
+  assert.match(await lock(page), /<img src=x/);
   assert.equal(await page.locator("#phoneNote img, #notes img").count(), 0);
 });
 check("bad data: it still works where browser storage is blocked", async (page) => {
@@ -321,4 +328,103 @@ check("access: outlines are strong enough to see (3:1 on white)", async (page) =
     return [/--line:(#\w{6})/, /outline:3px solid (#\w{6})/].map((r) => 1.05 / (lum(css.match(r)[1]) + 0.05));
   });
   assert.ok(ratios.every((r) => r >= 3), ratios.join());
+});
+
+// ---- Quiet days and the evening before ----
+check("quiet days: an opened note comes back every third day, a hidden one never does", async (page) => {
+  await makeBox(page, app, 40);
+  await receive(page, app.notes({ ordinary: "you hum" }));
+  await moveTo(page, 2);
+  assert.equal(await lock(page), null);
+  await moveTo(page, 4);
+  assert.match(await lock(page), /you hum\s+Papa, again/);
+  await twice(page, "#notes .note >> nth=0 >> button >> nth=0");
+  assert.equal(await lock(page), null);
+});
+check("evening before: the lock screen asks the student to choose, until they have", async (page) => {
+  await makeBox(page, app);
+  await receive(page, app.notes({ morning: "go" }));
+  await moveTo(page, 13);
+  await page.click("#tabLock");
+  assert.match(await text(page, "#phoneMore"), /choose tomorrow's note/);
+  await page.click("#tabApp");
+  await page.click("text=Use this one");
+  await page.click("#tabLock");
+  assert.equal(await page.locator("#phoneMore").textContent(), "");
+});
+
+// ---- Pasting ----
+check("paste: a whole message works, anything else gets a clear reason", async (page) => {
+  await makeBox(page, app);
+  for (const wrong of ["", "hello", app.notes({}).slice(0, -9), app.invite("A", fromToday(9))]) {
+    await page.fill("#paste", wrong);
+    await page.click("#pasteForm button");
+    assert.match(await text(page, "#pasteError"), /no complete note link/);
+  }
+  await page.fill("#paste", `I've sealed some notes for you: ${app.notes({})} \nsee you`);
+  await page.click("#pasteForm button");
+  assert.equal(await view(page), "receive");
+});
+
+// ---- The public web page ----
+check("web: offers only writing, and hands sealed notes to the app", async (page) => {
+  await page.goto(`${app.url}?web`);
+  assert.ok(!(await page.isVisible("#goStudent")));
+  await page.click("[data-go=writer]");
+  await agree(page);
+  await seal(page, { to: "Meera", ordinary: "hi" });
+  assert.equal(await page.locator(".testOnly:visible, .appOnly:visible").count(), 0);
+  assert.ok(!(await page.inputValue("#reply")).includes("?web"));
+  await go(page, app.notes({}).replace("#", "?web#"));
+  assert.match(await text(page, "#inAppTitle"), /Papa sealed 3 notes for Aarav/);
+  assert.match(await page.getAttribute("#openApp", "href"), /^intent:\/\/n\/[\w-]+#Intent;scheme=sealednotes;package=/);
+  assert.ok(!(await text(page, "main")).includes("words"));
+});
+
+// ---- Inside the Android app, with a stand-in for Android ----
+const inApp = async (page, link = "") => {
+  await page.addInitScript((first) => {
+    const kept = (window.kept = JSON.parse(sessionStorage.getItem("kept") || "{}"));
+    const keep = () => sessionStorage.setItem("kept", JSON.stringify(kept));
+    let pending = sessionStorage.getItem("started") ? "" : first;
+    sessionStorage.setItem("started", "1");
+    window.calls = [];
+    window.SealedNotesAndroid = {
+      get: (k) => kept[k] ?? "null", set: (k, v) => { kept[k] = v; keep(); return true; },
+      remove: (k) => { delete kept[k]; keep(); }, clear: () => { Object.keys(kept).forEach((k) => delete kept[k]); keep(); },
+      takeLink: () => { const l = pending; pending = ""; return l; }, share: (t) => calls.push(["share", t]), copy: (t) => calls.push(["copy", t]),
+      wallpaper: () => "off", setLive: () => calls.push(["live"]), setStill: () => true,
+    };
+    window.arrive = (l) => { pending = l; window.sealedNotes.resume(); };
+  }, link);
+};
+check("app: keeps data with Android, shows no test controls, and sets the wallpaper", async (page) => {
+  await inApp(page);
+  await makeBox(page, app);
+  assert.equal(await page.locator(".testOnly:visible").count(), 0);
+  assert.equal(JSON.parse(await page.evaluate(() => kept.box)).name, "Aarav");
+  assert.equal(await page.evaluate(() => localStorage.length), 0);
+  await page.click("#setLive");
+  await page.click("#shareAsk");
+  assert.deepEqual(await page.evaluate(() => calls.map((c) => c[0])), ["live", "share"]);
+  await page.reload();
+  assert.equal(await view(page), "box");
+});
+check("app: opens a shared message at start and while running, and Back works", async (page) => {
+  await inApp(page, `Notes for you: ${app.notes({})}`);
+  await page.goto(app.url);
+  assert.equal(await view(page), "receive");
+  assert.equal(await page.evaluate(() => window.sealedNotes.back()), true);
+  assert.equal(await view(page), "home");
+  assert.equal(await page.evaluate(() => window.sealedNotes.back()), false);
+  await page.evaluate((l) => window.arrive(l), app.notes({}).replace(/^.*#n=/, "sealednotes://n/"));
+  assert.equal(await view(page), "receive");
+});
+check("app: the Rough day button on the home screen opens a note", async (page) => {
+  await inApp(page);
+  await makeBox(page, app);
+  await page.evaluate((l) => window.arrive(l), app.notes({}));
+  await page.click("#accept");
+  await page.evaluate(() => window.sealedNotes.rough());
+  assert.match(await text(page, "#roughWords"), /bad-day words/);
 });

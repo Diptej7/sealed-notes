@@ -1,0 +1,1928 @@
+[
+ {
+  "name": "empty box",
+  "today": "2027-03-01",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [],
+   "seen": [],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 32,
+   "note": null,
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "nothing on the day it is added",
+  "today": "2027-03-01",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 32,
+   "note": null,
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "first note the next day",
+  "today": "2027-03-02",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 31,
+   "note": "reply0001-ordinary",
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "one quiet day",
+  "today": "2027-03-03",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 30,
+   "note": null,
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "an opened note comes back",
+  "today": "2027-03-05",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 28,
+   "note": "reply0001-ordinary",
+   "more": 0,
+   "waiting": [],
+   "again": true,
+   "choose": false
+  }
+ },
+ {
+  "name": "and again later",
+  "today": "2027-03-08",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 25,
+   "note": "reply0001-ordinary",
+   "more": 0,
+   "waiting": [],
+   "again": true,
+   "choose": false
+  }
+ },
+ {
+  "name": "quiet stretch rotates",
+  "today": "2027-03-28",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 5,
+   "note": "reply0002-ordinary",
+   "more": 0,
+   "waiting": [],
+   "again": true,
+   "choose": false
+  }
+ },
+ {
+  "name": "evening before, nothing chosen",
+  "today": "2027-04-01",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 1,
+   "note": null,
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": true
+  }
+ },
+ {
+  "name": "evening before, chosen",
+  "today": "2027-04-01",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": "reply0002-morning"
+  },
+  "expect": {
+   "left": 1,
+   "note": null,
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "exam day, nothing chosen",
+  "today": "2027-04-02",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 0,
+   "note": null,
+   "more": 0,
+   "waiting": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "exam day, chosen",
+  "today": "2027-04-02",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": "reply0002-morning"
+  },
+  "expect": {
+   "left": 0,
+   "note": "reply0002-morning",
+   "more": 2,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "chosen note hidden",
+  "today": "2027-04-02",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": true
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 0,
+   "note": null,
+   "more": 0,
+   "waiting": [
+    "P1",
+    "P3"
+   ],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "bad note opened today stays off",
+  "today": "2027-03-03",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": "2027-03-03",
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 30,
+   "note": null,
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "after the exam",
+  "today": "2027-04-03",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-12",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-03-22",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": -1,
+   "note": null,
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "two on one day",
+  "today": "2027-03-31",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-03-31",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-ordinary",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "ordinary",
+     "text": "o2",
+     "day": "2027-03-31",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-bad",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "bad",
+     "text": "b2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0002-morning",
+     "writer": "writer002",
+     "from": "P2",
+     "kind": "morning",
+     "text": "m2",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-ordinary",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "ordinary",
+     "text": "o3",
+     "day": "2027-04-01",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-bad",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "bad",
+     "text": "b3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0003-morning",
+     "writer": "writer003",
+     "from": "P3",
+     "kind": "morning",
+     "text": "m3",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0004-ordinary",
+     "writer": "writer004",
+     "from": "P4",
+     "kind": "ordinary",
+     "text": "o4",
+     "day": "2027-04-01",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0004-bad",
+     "writer": "writer004",
+     "from": "P4",
+     "kind": "bad",
+     "text": "b4",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0004-morning",
+     "writer": "writer004",
+     "from": "P4",
+     "kind": "morning",
+     "text": "m4",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001",
+    "reply0002",
+    "reply0003",
+    "reply0004"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 2,
+   "note": "reply0001-ordinary",
+   "more": 1,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "hidden notes never return",
+  "today": "2027-03-05",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "",
+     "day": "2027-03-02",
+     "openedOn": null,
+     "early": false,
+     "hidden": true
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 28,
+   "note": null,
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": false
+  }
+ },
+ {
+  "name": "reply the day before",
+  "today": "2027-04-01",
+  "box": {
+   "v": 2,
+   "name": "A",
+   "date": "2027-04-02",
+   "notes": [
+    {
+     "key": "reply0001-ordinary",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "ordinary",
+     "text": "o1",
+     "day": "2027-04-01",
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-bad",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "bad",
+     "text": "b1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    },
+    {
+     "key": "reply0001-morning",
+     "writer": "writer001",
+     "from": "P1",
+     "kind": "morning",
+     "text": "m1",
+     "day": null,
+     "openedOn": null,
+     "early": false,
+     "hidden": false
+    }
+   ],
+   "seen": [
+    "reply0001"
+   ],
+   "blocked": [],
+   "morningKey": null
+  },
+  "expect": {
+   "left": 1,
+   "note": "reply0001-ordinary",
+   "more": 0,
+   "waiting": [],
+   "again": false,
+   "choose": true
+  }
+ }
+]

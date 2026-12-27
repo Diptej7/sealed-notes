@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as B from "../../web/box.js";
+import { readFileSync } from "node:fs";
 import { TERMS } from "../../web/terms.js";
 
 const EXAM = "2027-04-02";
@@ -110,3 +111,11 @@ test("both approval pages cover age, privacy and where to find help", () => {
     for (const must of ["13 or older", "not locked", "findahelpline.com"]) assert.ok(text.includes(must), `${role}: ${must}`);
   }
 });
+
+// The Android wallpaper has its own copy of lockScreen. NoteRulesTest.kt runs these same cases.
+for (const { name, today, box, expect } of JSON.parse(readFileSync(new URL("../../shared/lockscreen-cases.json", import.meta.url)))) {
+  test(`lock screen: ${name}`, () => {
+    const s = B.lockScreen(box, today);
+    assert.deepEqual({ ...s, note: s.note && s.note.key }, expect);
+  });
+}

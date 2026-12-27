@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sealed Notes</string>
+    <string name="add_notes">Add to Sealed Notes</string>
+    <string name="about_wallpaper">Notes from your people, and the days left until your exam</string>
+    <string name="start">Open Sealed Notes to begin</string>
+    <string name="today">Today</string>
+    <string name="over">That day is behind you</string>
+    <string name="waiting">Waiting for you: a note from %1$s</string>
+    <string name="more">%1$d more in the app</string>
+    <string name="again">%1$s, again</string>
+    <string name="choose">Open Sealed Notes to choose tomorrow\'s note</string>
+    <string name="rough_day">Rough day</string>
+    <string name="rough_about">Opens a note someone wrote for a day like this</string>
+    <plurals name="days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+</resources>
