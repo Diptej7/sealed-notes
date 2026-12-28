@@ -66,7 +66,7 @@ The app shows the same screens as the web page, packed inside it, so each screen
 | Android rules | The same lock screen cases as the web | `./gradlew testDebugUnitTest` in `android` |
 | Phone | Adding a shared message, the live and still wallpapers, long notes in any script | `./gradlew connectedDebugAndroidTest` in `android` |
 
-Every change is made on its own branch and reaches `main` through a pull request. GitHub runs all of them on every push. When the web tests pass on `main`, the page goes live by itself. The first two also run before each push from your computer. When you fix a bug, add a test that fails without the fix.
+GitHub runs all of them on every push. When the web tests pass on `main`, the page goes live by itself. The first two also run before each push from your computer. When you fix a bug, add a test that fails without the fix. Every change is made on its own branch and reaches `main` through a pull request.
 
 ## Using this code
 
