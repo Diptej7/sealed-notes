@@ -9,7 +9,7 @@ A student asks a few people they trust for three short notes: one for an ordinar
 | Part | Status |
 | --- | --- |
 | Android app: screens, lock screen wallpaper, "Rough day" button | Built and tested on an emulator. Not yet tried on a real phone |
-| Web page where people write notes | Live at https://diptej7.github.io/sealed-notes/ |
+| Web page where people write notes | Live at https://diptej7.github.io/examcheer/ |
 | Approval page and privacy policy | Drafted. No legal review yet |
 | Reporting a bad note | Opens an email to us. A temporary personal address for now |
 
@@ -66,7 +66,7 @@ The app shows the same screens as the web page, packed inside it, so each screen
 | Android rules | The same lock screen cases as the web | `./gradlew testDebugUnitTest` in `android` |
 | Phone | Adding a shared message, the live and still wallpapers, long notes in any script | `./gradlew connectedDebugAndroidTest` in `android` |
 
-GitHub runs all of them on every push. When the web tests pass on `main`, the page goes live by itself. The first two also run before each push from your computer. When you fix a bug, add a test that fails without the fix.
+Every change is made on its own branch and reaches `main` through a pull request. GitHub runs all of them on every push. When the web tests pass on `main`, the page goes live by itself. The first two also run before each push from your computer. When you fix a bug, add a test that fails without the fix.
 
 ## Using this code
 
